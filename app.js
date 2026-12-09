@@ -1,4 +1,4 @@
-import { icons } from './icons.js';
+import { icons } from './icons.js?v=20261209';
 import {
   WHATSAPP_DISPLAY,
   CONTACT_EMAIL,
@@ -18,7 +18,7 @@ import {
   blogPipelineQueue,
   scienceResources,
   explorationReviews,
-} from './data.js';
+} from './data.js?v=20261209';
 import {
   BASE_PATH,
   assetUrl,
@@ -34,7 +34,7 @@ import {
   renderDestinationCard,
   renderContactForm,
   attachContactFormHandlers,
-} from './components.js';
+} from './components.js?v=20261209';
 
 if (window.location.search[1] === '/') {
   const decoded = window.location.search
