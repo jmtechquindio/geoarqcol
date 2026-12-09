@@ -596,6 +596,14 @@ figure {
   object-fit: cover;
   transition: transform 0.35s ease;
 }
+.team-card .card-media {
+  aspect-ratio: 1 / 1;
+  background: var(--muted);
+}
+.team-card .card-media img {
+  object-fit: contain;
+  object-position: center;
+}
 .team-initials-box {
   width: 100%;
   height: 100%;

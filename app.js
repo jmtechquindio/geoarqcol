@@ -1,4 +1,4 @@
-import { icons } from './icons.js?v=20261209b';
+import { icons } from './icons.js?v=20261209c';
 import {
   WHATSAPP_DISPLAY,
   CONTACT_EMAIL,
@@ -18,7 +18,7 @@ import {
   blogPipelineQueue,
   scienceResources,
   explorationReviews,
-} from './data.js?v=20261209b';
+} from './data.js?v=20261209c';
 import {
   BASE_PATH,
   assetUrl,
@@ -34,7 +34,7 @@ import {
   renderDestinationCard,
   renderContactForm,
   attachContactFormHandlers,
-} from './components.js?v=20261209b';
+} from './components.js?v=20261209c';
 
 if (window.location.search[1] === '/') {
   const decoded = window.location.search
@@ -1042,7 +1042,7 @@ function renderNosotrosPage() {
           ${teamMembers
             .map(
               (m) => `
-            <article class="card">
+            <article class="card team-card">
               <div class="card-media">
                 ${
                   m.image
