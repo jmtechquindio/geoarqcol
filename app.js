@@ -1022,18 +1022,30 @@ function renderNosotrosPage() {
     })}
     <section class="section">
       <div class="container-shell">
-        <div class="grid-2" style="margin-bottom: 48px;">
+        <div class="grid-3" style="margin-bottom: 48px;">
           ${teamMembers
             .map(
               (m) => `
             <article class="card">
               <div class="card-media">
-                <img src="${assetUrl(m.image)}" alt="${escapeHtml(m.name)}" loading="lazy" />
+                ${
+                  m.image
+                    ? `<img src="${assetUrl(m.image)}" alt="${escapeHtml(m.name)}" loading="lazy" />`
+                    : `<div class="team-initials-box" aria-label="${escapeHtml(m.name)}"><span>${escapeHtml(m.initials)}</span></div>`
+                }
+                <span class="card-chip">${escapeHtml(m.index)}</span>
               </div>
               <div class="card-body">
                 <span class="mono-badge">${escapeHtml(m.role)}</span>
                 <h3>${escapeHtml(m.name)}</h3>
                 <p>${escapeHtml(m.bio)}</p>
+                ${
+                  m.facts && m.facts.length
+                    ? `<ul class="check-list" style="margin-top:6px;">
+                        ${m.facts.map((f) => `<li>${icons.check(15)} <span>${escapeHtml(f)}</span></li>`).join('')}
+                      </ul>`
+                    : ''
+                }
               </div>
             </article>
           `

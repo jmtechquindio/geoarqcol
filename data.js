@@ -625,16 +625,43 @@ export const scienceResources = [
 
 export const teamMembers = [
   {
-    name: 'Dirección Geocientífica Senior',
-    role: 'Geólogo Senior · Ex-Exploración de Cuencas (Ecopetrol)',
-    bio: 'Más de 18 años en estratigrafía de cuencas sedimentarias colombianas, interpretación sísmica/geofísica y geomorfología del Cuaternario aplicada hoy a la geoarqueología y la conservación patrimonial.',
-    image: '/assets/team-jorge.jpg',
+    index: '01',
+    initials: 'DD',
+    name: 'Diego Díaz',
+    role: 'Geólogo TP 2040 CPG · Líder de Campo, Geoquímica y Estratigrafía',
+    bio: 'Geólogo (TP 2040 CPG), Catedrático de la Universidad Industrial de Santander en Geoquímica, Estratigrafía y Geología de Campo, Vigía del Patrimonio Geoarqueológico del Cañón del Chicamocha, Guía REPSE del PNN Serranía del Chiribiquete y buzo certificado PADI.',
+    facts: [
+      'Geólogo TP 2040 CPG y Tecnólogo en Guianza Turística (SENA 2141597).',
+      'Catedrático UIS en Geoquímica, Estratigrafía y Geología de Campo.',
+      'Territorios: Amazonía (Chiribiquete, Jirijirimo, Yuruparí), Orinoquía y Cordillera Oriental.',
+    ],
+    image: '/assets/team-diego.jpg',
   },
   {
-    name: 'Coordinación de Patrimonio y Campo',
-    role: 'Arqueología Preventiva & Gobernanza Territorial',
-    bio: 'Especialistas en Programas de Arqueología Preventiva (ICANH), manejo no invasivo de abrigos rocosos y articulación ética con comunidades rurales e indígenas.',
-    image: '/assets/team-diego.jpg',
+    index: '02',
+    initials: 'RS',
+    name: 'Ricardo Soto Ramírez',
+    role: 'Salud Ocupacional · Seguridad en Campo y Vigía del Patrimonio',
+    bio: 'Auxiliar de enfermería (Instituto Internacional de Colombia), Vigía del Patrimonio Geoarqueológico del Cañón del Chicamocha y Coordinador de Salud Ocupacional con más de 4 años en proyectos de gasimetrías en Casanare, Meta y Córdoba.',
+    facts: [
+      'Coordinación HSE y salud ocupacional en campo (Casanare, Meta y Córdoba).',
+      'Vigía del Patrimonio Geoarqueológico del Cañón del Chicamocha.',
+      'Formación en Salud Ocupacional (SENA) y atención prehospitalaria.',
+    ],
+    image: null,
+  },
+  {
+    index: '03',
+    initials: 'JA',
+    name: 'Jorge Alberto Aristizábal Moreno',
+    role: 'Tecnología · IA Aplicada · Diseño Web y Divulgación Científica',
+    bio: 'Tecnólogo en Análisis y Desarrollo de Sistemas de Información (SENA), especialista en desarrollo de software, QA e inteligencia artificial aplicada a la investigación, cartografía digital y divulgación del patrimonio natural y cultural.',
+    facts: [
+      'Diplomado en Gestión Integral para la Conservación (90 h, UTP) y Turismo Regenerativo (58 h).',
+      'Miembro de Corpomontaña y de Nómada Colombia Sin Fronteras.',
+      'Arquitectura web, automatización con agentes de IA y producción multimedia educativa.',
+    ],
+    image: '/assets/team-jorge.jpg',
   },
 ];
 
