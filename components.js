@@ -1,5 +1,5 @@
-import { brandMarkSvg, icons, topoArtwork } from './icons.js?v=20261209';
-import { navItems, footerLinks, WHATSAPP_DISPLAY, WHATSAPP_URL, CONTACT_EMAIL } from './data.js?v=20261209';
+import { brandMarkSvg, icons, topoArtwork } from './icons.js?v=20261209b';
+import { navItems, footerLinks, WHATSAPP_DISPLAY, WHATSAPP_URL, CONTACT_EMAIL } from './data.js?v=20261209b';
 
 export function escapeHtml(str) {
   return String(str)

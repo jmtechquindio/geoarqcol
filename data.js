@@ -420,8 +420,8 @@ export const destinations = [
       'Complejo volcánico e intrusivo donde nacen los ríos Magdalena y Cauca; fuente de tobas, andesitas y basaltos trabajados por la cultura agustiniana.',
     geology: 'Arco magmático cenozoico con ignimbritas, flujos piroclásticos y valles encajonados.',
     sites: 'San Agustín, Isnos, Lavapatas, Alto de los Ídolos',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Parque_Arqueol%C3%B3gico_de_San_Agust%C3%ADn_02.jpg/1280px-Parque_Arqueol%C3%B3gico_de_San_Agust%C3%ADn_02.jpg',
-    imageCredit: 'Ref: Bernard Gagnon · Wikimedia Commons (CC BY-SA 4.0)',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Macizo_Colombiano.jpg/1280px-Macizo_Colombiano.jpg',
+    imageCredit: 'Ref: inyucho · Wikimedia Commons (CC BY 2.0)',
   },
 ];
 
