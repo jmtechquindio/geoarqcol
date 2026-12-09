@@ -648,7 +648,7 @@ export const teamMembers = [
       'Vigía del Patrimonio Geoarqueológico del Cañón del Chicamocha.',
       'Formación en Salud Ocupacional (SENA) y atención prehospitalaria.',
     ],
-    image: null,
+    image: '/assets/team-ricardo.jpg',
   },
   {
     index: '03',
