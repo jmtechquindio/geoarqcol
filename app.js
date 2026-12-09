@@ -1,0 +1,1328 @@
+import { icons } from './icons.js';
+import {
+  WHATSAPP_DISPLAY,
+  CONTACT_EMAIL,
+  destinations,
+  disciplines,
+  stratigraphicHorizons,
+  expeditions,
+  expeditionCategories,
+  experiences,
+  experienceFilters,
+  conservationValues,
+  institutionCards,
+  teamMembers,
+  fossilsCatalog,
+  blogCategories,
+  blogPosts,
+  blogPipelineQueue,
+  scienceResources,
+  explorationReviews,
+} from './data.js';
+import {
+  BASE_PATH,
+  assetUrl,
+  escapeHtml,
+  routeHref,
+  whatsappHref,
+  renderHeader,
+  renderFooter,
+  renderPageBanner,
+  renderAudienceBar,
+  renderExpeditionCard,
+  renderWhatsAppCta,
+  renderDestinationCard,
+  renderContactForm,
+  attachContactFormHandlers,
+} from './components.js';
+
+if (window.location.search[1] === '/') {
+  const decoded = window.location.search
+    .slice(1)
+    .split('&')
+    .map((s) => s.replace(/~and~/g, '&'))
+    .join('?');
+  const baseDir = window.location.pathname.endsWith('/')
+    ? window.location.pathname.slice(0, -1)
+    : window.location.pathname;
+  window.history.replaceState(null, '', baseDir + decoded + window.location.hash);
+}
+
+const state = {
+  mobileMenuOpen: false,
+  audienceMode: 'explorer',
+  activeHorizonCode: 'U-01',
+  activeExpeditionCategory: 'Todas',
+  activeExperienceFilter: 'Todas',
+  activeBlogCategory: 'Todas',
+  blogSearch: '',
+  catalogFilters: {
+    period: '',
+    location: '',
+    type: '',
+  },
+};
+
+function getCurrentRoute() {
+  if (window.location.protocol === 'file:') {
+    const rawHash = window.location.hash.replace(/^#/, '') || '/';
+    const [pathname, search = ''] = rawHash.split('?');
+    return { pathname: pathname || '/', search: search ? `?${search}` : '' };
+  }
+  let pathname = window.location.pathname || '/';
+  if (BASE_PATH && pathname.startsWith(BASE_PATH)) {
+    pathname = pathname.slice(BASE_PATH.length) || '/';
+  }
+  return {
+    pathname,
+    search: window.location.search || '',
+  };
+}
+
+function syncCatalogFiltersFromUrl(search) {
+  const params = new URLSearchParams(search);
+  state.catalogFilters.period = params.get('period') || '';
+  state.catalogFilters.location = params.get('location') || '';
+  state.catalogFilters.type = params.get('type') || '';
+}
+
+function updateCatalogQueryParams() {
+  const params = new URLSearchParams();
+  if (state.catalogFilters.period) params.set('period', state.catalogFilters.period);
+  if (state.catalogFilters.location) params.set('location', state.catalogFilters.location);
+  if (state.catalogFilters.type) params.set('type', state.catalogFilters.type);
+  const query = params.toString();
+  const suffix = query ? `?${query}` : '';
+  if (window.location.protocol === 'file:') {
+    window.history.replaceState(null, '', `#/catalogo${suffix}`);
+  } else {
+    window.history.replaceState(null, '', `${BASE_PATH}/catalogo${suffix}`);
+  }
+}
+
+export function navigate(path, scrollTop = true) {
+  state.mobileMenuOpen = false;
+  if (window.location.protocol === 'file:') {
+    window.history.pushState(null, '', `#${path}`);
+  } else {
+    const target = BASE_PATH && path.startsWith(BASE_PATH) ? path : `${BASE_PATH}${path}`;
+    window.history.pushState(null, '', target);
+  }
+  render(scrollTop, true);
+}
+
+function renderStratigraphicColumn() {
+  const active =
+    stratigraphicHorizons.find((h) => h.code === state.activeHorizonCode) ||
+    stratigraphicHorizons[0];
+
+  const layersHtml = stratigraphicHorizons
+    .map(
+      (h) => `
+      <button
+        type="button"
+        class="strat-layer-btn ${h.code === active.code ? 'is-active' : ''}"
+        style="border-left-color: ${h.swatch};"
+        data-horizon-code="${h.code}"
+      >
+        <span class="strat-code">${escapeHtml(h.code)}</span>
+        <span>
+          <div class="strat-unit-name">${escapeHtml(h.unit)}</div>
+          <div class="strat-era">${escapeHtml(h.era)}</div>
+        </span>
+      </button>
+    `
+    )
+    .join('');
+
+  return `
+    <div class="strat-explorer">
+      <div class="strat-column-list" role="tablist" aria-label="Horizontes estratigráficos de Colombia">
+        ${layersHtml}
+      </div>
+      <div class="strat-detail-panel">
+        <div>
+          <span class="mono-badge" style="background: oklch(100% 0 0 / 0.1); color: var(--mineral); border-color: oklch(100% 0 0 / 0.2);">
+            ${escapeHtml(active.code)} · ${escapeHtml(active.era)}
+          </span>
+          <h3 style="margin-top: 14px;">${escapeHtml(active.unit)}</h3>
+        </div>
+        <div class="strat-spec-grid">
+          <div class="strat-spec-box">
+            <div class="strat-spec-label">Litología y Facies</div>
+            <div class="strat-spec-text">${escapeHtml(active.lithology)}</div>
+          </div>
+          <div class="strat-spec-box">
+            <div class="strat-spec-label">Cuencas de Referencia</div>
+            <div class="strat-spec-text">${escapeHtml(active.basins)}</div>
+          </div>
+          <div class="strat-spec-box">
+            <div class="strat-spec-label">Relevancia Geoarqueológica</div>
+            <div class="strat-spec-text">${escapeHtml(active.geoarqRelevance)}</div>
+          </div>
+          <div class="strat-spec-box">
+            <div class="strat-spec-label">Instrumentación &amp; Datación</div>
+            <div class="strat-spec-text">${escapeHtml(active.method)}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderHomePage() {
+  const disciplineLinks = disciplines
+    .map(
+      (d) => `
+      <a href="${routeHref(d.path)}" class="discipline-item" data-nav-link>
+        ${icons[d.icon]()}
+        <span>${escapeHtml(d.label)}</span>
+      </a>`
+    )
+    .join('');
+
+  const featuredExpeditions = expeditions
+    .slice(0, 3)
+    .map((exp) => renderExpeditionCard(exp, state.audienceMode))
+    .join('');
+
+  const serviceCards = experiences
+    .slice(0, 3)
+    .map(
+      (s) => `
+      <article class="card">
+        <a href="${routeHref(`/experiencias/${s.slug}`)}" class="card-media" data-nav-link>
+          <img src="${assetUrl(s.image)}" alt="${escapeHtml(s.title)}" loading="lazy" />
+          <span class="card-chip">${escapeHtml(s.filter)}</span>
+        </a>
+        <div class="card-body">
+          <h3><a href="${routeHref(`/experiencias/${s.slug}`)}" data-nav-link>${escapeHtml(s.title)}</a></h3>
+          <div class="strat-pill">${icons.radar(13)} ${escapeHtml(s.spec)}</div>
+          <p>${escapeHtml(s.summary)}</p>
+          <div class="card-footer">
+            <span class="muted-small">Estándar SGC / ICANH</span>
+            <a href="${routeHref(`/experiencias/${s.slug}`)}" class="text-link" data-nav-link>
+              Ver protocolo ${icons.arrowRight(15)}
+            </a>
+          </div>
+        </div>
+      </article>
+    `
+    )
+    .join('');
+
+  const destCards = destinations.slice(0, 2).map(renderDestinationCard).join('');
+
+  return `
+    <section class="hero">
+      <img src="${assetUrl('/assets/hero.webp')}" alt="Afloramientos y paisaje geológico de Colombia" class="hero-bg" />
+      <div class="hero-overlay"></div>
+      <div class="container-shell hero-inner">
+        <div>
+          <div class="eyebrow">Geociencia Aplicada · Cuencas &amp; Patrimonio</div>
+          <h1>Leer la roca y el estrato para proteger la historia humana.</h1>
+          <p class="hero-lead">
+            <strong>GEOARQCOL</strong> une la experiencia senior en estratigrafía de cuencas sedimentarias,
+            geofísica no invasiva (GPR/ERT) y petrología lítica con el estudio y conservación del patrimonio
+            geoarqueológico de Colombia.
+          </p>
+          <div class="hero-actions">
+            <a href="${routeHref('/expediciones')}" class="btn btn-primary btn-lg" data-nav-link>
+              Explorar expediciones ${icons.arrowRight(16)}
+            </a>
+            <a href="${routeHref('/servicios')}" class="btn btn-outline-light btn-lg" data-nav-link>
+              Servicios de prospección
+            </a>
+          </div>
+        </div>
+        <aside class="hero-metrics-panel" aria-label="Indicadores técnicos">
+          <div class="hero-metric-item">
+            <div class="hero-metric-val">5 Horizontes Tipo</div>
+            <div class="hero-metric-lbl">Desde el Escudo Precámbrico hasta paleosuelos holocenos</div>
+          </div>
+          <div class="hero-metric-item">
+            <div class="hero-metric-val">GPR 400 MHz + ERT</div>
+            <div class="hero-metric-lbl">Diagnóstico de subsuelo sin alterar contextos arqueológicos</div>
+          </div>
+          <div class="hero-metric-item">
+            <div class="hero-metric-val">MAGNA-SIRGAS / CTM12</div>
+            <div class="hero-metric-lbl">Cartografía armonizada con SGC y normativa PAP del ICANH</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="discipline-strip" aria-label="Líneas técnicas">
+      <div class="container-shell discipline-grid">
+        ${disciplineLinks}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container-shell">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">Columna Estratigráfica Interactiva</div>
+            <h2>De la roca madre al registro humano</h2>
+            <p>
+              Selecciona una unidad estratigráfica para revisar su litología, cuencas representativas
+              y métodos de datación y prospección recomendados.
+            </p>
+          </div>
+          <a href="${routeHref('/informacion')}" class="text-link" data-nav-link>
+            Metodología completa ${icons.arrowRight(15)}
+          </a>
+        </div>
+        ${renderStratigraphicColumn()}
+      </div>
+    </section>
+
+    <section class="section bg-muted">
+      <div class="container-shell">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">Campañas de Campo</div>
+            <h2>Expediciones geoarqueológicas en Colombia</h2>
+            <p>
+              Salidas técnicas y de divulgación diseñadas con rigor estratigráfico y gobernanza local.
+            </p>
+          </div>
+          <a href="${routeHref('/expediciones')}" class="text-link" data-nav-link>
+            Ver todas las expediciones ${icons.arrowRight(15)}
+          </a>
+        </div>
+        ${renderAudienceBar(state.audienceMode)}
+        <div class="grid-3">
+          ${featuredExpeditions}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container-shell">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">Consultoría &amp; Prospección</div>
+            <h2>Servicios geocientíficos de mínima intervención</h2>
+            <p>
+              Soporte especializado para Programas de Arqueología Preventiva (PAP), proyectos de energía,
+              infraestructura e investigación académica.
+            </p>
+          </div>
+          <a href="${routeHref('/servicios')}" class="text-link" data-nav-link>
+            Portafolio completo ${icons.arrowRight(15)}
+          </a>
+        </div>
+        <div class="grid-3">
+          ${serviceCards}
+        </div>
+      </div>
+    </section>
+
+    <section class="section bg-muted">
+      <div class="container-shell">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">Territorios y Cuencas</div>
+            <h2>Macro-regiones geoarqueológicas</h2>
+          </div>
+          <a href="${routeHref('/destinos')}" class="text-link" data-nav-link>
+            Ver todas las cuencas ${icons.arrowRight(15)}
+          </a>
+        </div>
+        <div class="grid-2">
+          ${destCards}
+        </div>
+      </div>
+    </section>
+
+    ${renderWhatsAppCta({
+      title: '¿Requieres diagnóstico geoarqueológico o prospección GPR/ERT?',
+      description:
+        'Conversemos sobre la estratigrafía de tu proyecto, requerimientos ICANH/ANLA o programación de salidas técnicas de campo.',
+      message: 'Hola GEOARQCOL, requiero asesoría técnica sobre prospección geoarqueológica.',
+    })}
+  `;
+}
+
+function renderExpedicionesPage() {
+  const filtered =
+    state.activeExpeditionCategory === 'Todas'
+      ? expeditions
+      : expeditions.filter((e) => e.category === state.activeExpeditionCategory);
+
+  const filterHtml = expeditionCategories
+    .map(
+      (cat) => `
+      <button
+        type="button"
+        class="filter-chip ${state.activeExpeditionCategory === cat ? 'is-active' : ''}"
+        data-exp-cat="${escapeHtml(cat)}"
+      >
+        ${escapeHtml(cat)}
+      </button>
+    `
+    )
+    .join('');
+
+  return `
+    ${renderPageBanner({
+      eyebrow: 'Campo & Estratigrafía',
+      title: 'Expediciones Geoarqueológicas',
+      description:
+        'Rutas diseñadas por geólogos de exploración y especialistas en patrimonio para leer en campo la interacción entre geología y cultura.',
+      image: '/assets/guaviare-lindosa.jpg',
+    })}
+    <section class="section">
+      <div class="container-shell">
+        ${renderAudienceBar(state.audienceMode)}
+        <div class="filter-row" role="group" aria-label="Filtrar expediciones por duración">
+          ${filterHtml}
+        </div>
+        <div class="grid-3">
+          ${filtered.map((exp) => renderExpeditionCard(exp, state.audienceMode)).join('')}
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function renderExpedicionDetailPage(slug) {
+  const exp = expeditions.find((e) => e.slug === slug);
+  if (!exp) return renderNotFoundPage();
+
+  const summary =
+    state.audienceMode === 'scientific' ? exp.scientificSummary : exp.explorerSummary;
+
+  return `
+    ${renderPageBanner({
+      eyebrow: exp.category,
+      title: exp.title,
+      description: exp.region,
+      image: exp.image,
+    })}
+    <section class="section">
+      <div class="container-shell">
+        <div style="margin-bottom: 20px;">
+          <a href="${routeHref('/expediciones')}" class="text-link" data-nav-link>
+            ${icons.arrowLeft(15)} Volver a expediciones
+          </a>
+        </div>
+        ${renderAudienceBar(state.audienceMode)}
+        <div class="detail-layout">
+          <div class="detail-main">
+            <img src="${assetUrl(exp.image)}" alt="${escapeHtml(exp.title)}" class="detail-hero-img" />
+            <div class="detail-box">
+              <h3>Enfoque Geoarqueológico</h3>
+              <p style="margin-bottom: 14px;">${escapeHtml(summary)}</p>
+              <div class="strat-pill">${icons.layers(14)} ${escapeHtml(exp.stratigraphicUnit)}</div>
+            </div>
+            <div class="detail-box">
+              <h3>Objetivos y Lecturas de Campo</h3>
+              <ul class="check-list">
+                ${exp.highlights
+                  .map((h) => `<li>${icons.check(16)} <span>${escapeHtml(h)}</span></li>`)
+                  .join('')}
+              </ul>
+            </div>
+            <div class="detail-box">
+              <h3>Qué incluye la logística</h3>
+              <ul class="check-list">
+                ${exp.includes
+                  .map((inc) => `<li>${icons.check(16)} <span>${escapeHtml(inc)}</span></li>`)
+                  .join('')}
+              </ul>
+            </div>
+            <div class="detail-box" style="background: var(--secondary);">
+              <h3>Transparencia, Conservación e Impacto Local</h3>
+              <p style="margin-bottom: 10px;"><strong>Protocolo de no intervención:</strong> ${escapeHtml(exp.transparencyNote)}</p>
+              <p><strong>Retorno comunitario:</strong> ${escapeHtml(exp.communityImpact)}</p>
+            </div>
+          </div>
+
+          <aside class="sidebar-card">
+            <h3>Ficha Técnica</h3>
+            <dl class="kv-list">
+              <div class="kv-item">
+                <dt>Región / Cuenca</dt>
+                <dd>${escapeHtml(exp.region)}</dd>
+              </div>
+              <div class="kv-item">
+                <dt>Duración</dt>
+                <dd>${escapeHtml(exp.duration)}</dd>
+              </div>
+              <div class="kv-item">
+                <dt>Exigencia física</dt>
+                <dd>${escapeHtml(exp.difficulty)}</dd>
+              </div>
+              <div class="kv-item">
+                <dt>Cupo operativo</dt>
+                <dd>${escapeHtml(exp.groupSize)}</dd>
+              </div>
+            </dl>
+            <a
+              href="${whatsappHref(`Hola GEOARQCOL, deseo información y fechas para la expedición: ${exp.title}`)}"
+              target="_blank"
+              rel="noreferrer"
+              class="btn btn-primary btn-lg"
+            >
+              ${icons.whatsapp()} Consultar fechas por WhatsApp
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function renderServiciosPage() {
+  const cards = experiences
+    .map(
+      (s) => `
+      <article class="card">
+        <a href="${routeHref(`/experiencias/${s.slug}`)}" class="card-media" data-nav-link>
+          <img src="${assetUrl(s.image)}" alt="${escapeHtml(s.title)}" loading="lazy" />
+          <span class="card-chip">${escapeHtml(s.filter)}</span>
+        </a>
+        <div class="card-body">
+          <h3><a href="${routeHref(`/experiencias/${s.slug}`)}" data-nav-link>${escapeHtml(s.title)}</a></h3>
+          <div class="strat-pill">${icons.radar(13)} ${escapeHtml(s.spec)}</div>
+          <p>${escapeHtml(s.summary)}</p>
+          <div class="card-footer">
+            <span class="muted-small">${escapeHtml(s.subtitle)}</span>
+            <a href="${routeHref(`/experiencias/${s.slug}`)}" class="text-link" data-nav-link>
+              Ver entregables ${icons.arrowRight(15)}
+            </a>
+          </div>
+        </div>
+      </article>
+    `
+    )
+    .join('');
+
+  return `
+    ${renderPageBanner({
+      eyebrow: 'Consultoría Especializada',
+      title: 'Servicios Geocientíficos y Geofísicos',
+      description:
+        'Aplicamos metodología de exploración de cuencas y geofísica de alta resolución para reducir incertidumbre en proyectos patrimoniales, ambientales y de infraestructura.',
+      image: '/assets/desierto-conglomerado.jpg',
+    })}
+    <section class="section">
+      <div class="container-shell">
+        <div class="grid-2">
+          ${cards}
+        </div>
+      </div>
+    </section>
+    ${renderWhatsAppCta({
+      title: '¿Necesitas una propuesta técnica para tu proyecto?',
+      description: 'Envíanos el polígono o trazado en KMZ/Shapefile y definimos la campaña de prospección óptima.',
+      message: 'Hola GEOARQCOL, quisiera cotizar un servicio de prospección geoarqueológica.',
+    })}
+  `;
+}
+
+function renderExperienciasPage() {
+  const filtered =
+    state.activeExperienceFilter === 'Todas'
+      ? experiences
+      : experiences.filter((e) => e.filter === state.activeExperienceFilter);
+
+  const filtersHtml = experienceFilters
+    .map(
+      (f) => `
+      <button
+        type="button"
+        class="filter-chip ${state.activeExperienceFilter === f ? 'is-active' : ''}"
+        data-exp-filter="${escapeHtml(f)}"
+      >
+        ${escapeHtml(f)}
+      </button>
+    `
+    )
+    .join('');
+
+  return `
+    ${renderPageBanner({
+      eyebrow: 'Líneas de Servicio',
+      title: 'Estudios de Subsuelo y Laboratorio',
+      description: 'Soluciones técnicas por disciplina: geofísica, estratigrafía, petrología y normativa.',
+      image: '/assets/desierto-atardecer-montana.jpg',
+    })}
+    <section class="section">
+      <div class="container-shell">
+        <div class="filter-row">${filtersHtml}</div>
+        <div class="grid-2">
+          ${filtered
+            .map(
+              (s) => `
+            <article class="card">
+              <div class="card-body">
+                <span class="mono-badge">${escapeHtml(s.filter)}</span>
+                <h3><a href="${routeHref(`/experiencias/${s.slug}`)}" data-nav-link>${escapeHtml(s.title)}</a></h3>
+                <p>${escapeHtml(s.summary)}</p>
+                <div class="card-footer">
+                  <span class="muted-small">${escapeHtml(s.spec)}</span>
+                  <a href="${routeHref(`/experiencias/${s.slug}`)}" class="text-link" data-nav-link>Detalle ${icons.arrowRight(15)}</a>
+                </div>
+              </div>
+            </article>
+          `
+            )
+            .join('')}
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function renderExperienciaDetailPage(slug) {
+  const item = experiences.find((e) => e.slug === slug);
+  if (!item) return renderNotFoundPage();
+
+  return `
+    ${renderPageBanner({
+      eyebrow: item.filter,
+      title: item.title,
+      description: item.subtitle,
+      image: item.image,
+    })}
+    <section class="section">
+      <div class="container-shell">
+        <div style="margin-bottom: 20px;">
+          <a href="${routeHref('/servicios')}" class="text-link" data-nav-link>
+            ${icons.arrowLeft(15)} Volver a servicios
+          </a>
+        </div>
+        <div class="detail-layout">
+          <div class="detail-main">
+            <img src="${assetUrl(item.image)}" alt="${escapeHtml(item.title)}" class="detail-hero-img" />
+            <div class="detail-box">
+              <h3>Alcance Técnico</h3>
+              <p>${escapeHtml(item.summary)}</p>
+            </div>
+            <div class="detail-box">
+              <h3>Entregables Cartográficos y Analíticos</h3>
+              <ul class="check-list">
+                ${item.deliverables
+                  .map((d) => `<li>${icons.check(16)} <span>${escapeHtml(d)}</span></li>`)
+                  .join('')}
+              </ul>
+            </div>
+          </div>
+          <aside class="sidebar-card">
+            <h3>Especificación</h3>
+            <dl class="kv-list">
+              <div class="kv-item">
+                <dt>Disciplina</dt>
+                <dd>${escapeHtml(item.filter)}</dd>
+              </div>
+              <div class="kv-item">
+                <dt>Parámetro operativo</dt>
+                <dd>${escapeHtml(item.spec)}</dd>
+              </div>
+            </dl>
+            <a
+              href="${whatsappHref(`Hola GEOARQCOL, solicito cotización para: ${item.title}`)}"
+              target="_blank"
+              rel="noreferrer"
+              class="btn btn-primary btn-lg"
+            >
+              ${icons.whatsapp()} Solicitar propuesta
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function renderInstitucionesPage() {
+  return `
+    ${renderPageBanner({
+      eyebrow: 'Sector Corporativo, Energía y Academia',
+      title: 'Alianzas Institucionales y Cumplimiento PAP',
+      description:
+        'Acompañamos a empresas de energía, infraestructura, universidades y corporaciones autónomas en la gestión responsable del subsuelo y el patrimonio.',
+      image: '/assets/desierto-cresta-expedicionarios.jpg',
+    })}
+    <section class="section">
+      <div class="container-shell">
+        <div class="grid-3">
+          ${institutionCards
+            .map(
+              (c) => `
+            <article class="card">
+              <div class="card-body">
+                <span class="mono-badge">${escapeHtml(c.badge)}</span>
+                <h3>${escapeHtml(c.title)}</h3>
+                <p>${escapeHtml(c.description)}</p>
+              </div>
+            </article>
+          `
+            )
+            .join('')}
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function renderDestinosPage() {
+  return `
+    ${renderPageBanner({
+      eyebrow: 'Geología Regional de Colombia',
+      title: 'Cuencas y Territorios Geoarqueológicos',
+      description:
+        'Cada provincia geológica condiciona el tipo de asentamiento, las materias primas disponibles y la preservación del registro arqueológico.',
+      image: '/assets/chicamocha-canon.jpg',
+    })}
+    <section class="section">
+      <div class="container-shell">
+        <div class="grid-2">
+          ${destinations.map(renderDestinationCard).join('')}
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function renderDestinoDetailPage(slug) {
+  const dest = destinations.find((d) => d.slug === slug);
+  if (!dest) return renderNotFoundPage();
+
+  return `
+    ${renderPageBanner({
+      eyebrow: dest.region,
+      title: dest.name,
+      description: dest.summary,
+      image: dest.image,
+    })}
+    <section class="section">
+      <div class="container-shell">
+        <div style="margin-bottom: 20px;">
+          <a href="${routeHref('/destinos')}" class="text-link" data-nav-link>
+            ${icons.arrowLeft(15)} Volver a cuencas
+          </a>
+        </div>
+        <div class="detail-layout">
+          <div class="detail-main">
+            <img src="${assetUrl(dest.image)}" alt="${escapeHtml(dest.name)}" class="detail-hero-img" />
+            <div class="detail-box">
+              <h3>Marco Tectono-Estratigráfico</h3>
+              <p>${escapeHtml(dest.geology)}</p>
+            </div>
+            <div class="detail-box">
+              <h3>Sitios y Localidades Clave</h3>
+              <p>${escapeHtml(dest.sites)}</p>
+            </div>
+          </div>
+          <aside class="sidebar-card">
+            <h3>Explorar en esta cuenca</h3>
+            <p class="muted-small">Consulta nuestras expediciones activas o solicita un estudio de línea base en ${escapeHtml(dest.name)}.</p>
+            <a href="${routeHref('/expediciones')}" class="btn btn-primary" data-nav-link>Ver expediciones</a>
+            <a href="${routeHref('/contacto')}" class="btn btn-outline" data-nav-link>Solicitar estudio</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function renderCatalogoPage() {
+  const periods = [...new Set(fossilsCatalog.map((f) => f.period))];
+  const locations = [...new Set(fossilsCatalog.map((f) => f.location))];
+  const types = [...new Set(fossilsCatalog.map((f) => f.type))];
+
+  const filtered = fossilsCatalog.filter((item) => {
+    if (state.catalogFilters.period && item.period !== state.catalogFilters.period) return false;
+    if (state.catalogFilters.location && item.location !== state.catalogFilters.location) return false;
+    if (state.catalogFilters.type && item.type !== state.catalogFilters.type) return false;
+    return true;
+  });
+
+  return `
+    ${renderPageBanner({
+      eyebrow: 'Registro Lítico y Estratigráfico',
+      title: 'Catálogo Geoarqueológico de Referencia',
+      description:
+        'Fichas técnicas de horizontes tipo, materias primas líticas y complejos rupestres verificados en las cuencas colombianas.',
+      image: '/assets/vaupes-jirijirimo.jpg',
+    })}
+    <section class="section">
+      <div class="container-shell">
+        <div class="catalog-filters">
+          <label>
+            <span>Periodo / Época</span>
+            <select id="filter-period">
+              <option value="">Todos los periodos</option>
+              ${periods
+                .map(
+                  (p) =>
+                    `<option value="${escapeHtml(p)}" ${state.catalogFilters.period === p ? 'selected' : ''}>${escapeHtml(p)}</option>`
+                )
+                .join('')}
+            </select>
+          </label>
+          <label>
+            <span>Cuenca / Región</span>
+            <select id="filter-location">
+              <option value="">Todas las cuencas</option>
+              ${locations
+                .map(
+                  (l) =>
+                    `<option value="${escapeHtml(l)}" ${state.catalogFilters.location === l ? 'selected' : ''}>${escapeHtml(l)}</option>`
+                )
+                .join('')}
+            </select>
+          </label>
+          <label>
+            <span>Tipo de Evidencia</span>
+            <select id="filter-type">
+              <option value="">Todos los tipos</option>
+              ${types
+                .map(
+                  (t) =>
+                    `<option value="${escapeHtml(t)}" ${state.catalogFilters.type === t ? 'selected' : ''}>${escapeHtml(t)}</option>`
+                )
+                .join('')}
+            </select>
+          </label>
+          <button type="button" id="reset-catalog-filters" class="btn btn-outline">Limpiar</button>
+        </div>
+
+        <div class="grid-3">
+          ${
+            filtered.length
+              ? filtered
+                  .map(
+                    (item) => `
+              <article class="card">
+                <div class="card-media">
+                  <img src="${assetUrl(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" />
+                  <span class="card-chip">${escapeHtml(item.id)} · ${escapeHtml(item.period)}</span>
+                </div>
+                <div class="card-body">
+                  <div class="card-meta">
+                    <span>${icons.mapPin(13)} ${escapeHtml(item.location)}</span>
+                  </div>
+                  <h3>${escapeHtml(item.name)}</h3>
+                  <div class="strat-pill">${icons.microscope(13)} ${escapeHtml(item.scientificName)}</div>
+                  <p>${escapeHtml(item.summary)}</p>
+                  <div class="muted-small"><strong>Litología:</strong> ${escapeHtml(item.lithology)}</div>
+                  <div class="card-footer">
+                    <span class="muted-small">${escapeHtml(item.age)}</span>
+                    <span class="mono-badge">${escapeHtml(item.status)}</span>
+                  </div>
+                </div>
+              </article>
+            `
+                  )
+                  .join('')
+              : '<p>No se encontraron registros con los filtros seleccionados.</p>'
+          }
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function renderBlogPage() {
+  const filtered = blogPosts.filter((post) => {
+    const matchCat =
+      state.activeBlogCategory === 'Todas' || post.category === state.activeBlogCategory;
+    const q = state.blogSearch.trim().toLowerCase();
+    const matchSearch =
+      !q ||
+      post.title.toLowerCase().includes(q) ||
+      post.excerpt.toLowerCase().includes(q);
+    return matchCat && matchSearch;
+  });
+
+  return `
+    ${renderPageBanner({
+      eyebrow: 'Divulgación & Notas Técnicas',
+      title: 'Bitácora Geoarqueológica',
+      description:
+        'Artículos de campo sobre geofísica aplicada, petrografía de pigmentos, estratigrafía del Cuaternario y arqueología preventiva.',
+      image: '/assets/desierto-tatacoa.jpg',
+    })}
+    <section class="section">
+      <div class="container-shell">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; margin-bottom:24px; align-items:center;">
+          <div class="filter-row" style="margin-bottom:0;">
+            ${blogCategories
+              .map(
+                (cat) => `
+              <button
+                type="button"
+                class="filter-chip ${state.activeBlogCategory === cat ? 'is-active' : ''}"
+                data-blog-cat="${escapeHtml(cat)}"
+              >
+                ${escapeHtml(cat)}
+              </button>
+            `
+              )
+              .join('')}
+          </div>
+          <input
+            type="search"
+            id="blog-search-input"
+            class="blog-search-input"
+            placeholder="Buscar artículo técnico..."
+            value="${escapeHtml(state.blogSearch)}"
+            aria-label="Buscar en la bitácora"
+          />
+        </div>
+
+        <div class="grid-2">
+          ${filtered
+            .map(
+              (post) => `
+            <article class="card">
+              <a href="${routeHref(`/blog/${post.slug}`)}" class="card-media" data-nav-link>
+                <img src="${assetUrl(post.image)}" alt="${escapeHtml(post.title)}" loading="lazy" />
+                <span class="card-chip">${escapeHtml(post.category)}</span>
+              </a>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span>${icons.clock(13)} ${escapeHtml(post.date)} · ${escapeHtml(post.readTime)}</span>
+                </div>
+                <h3><a href="${routeHref(`/blog/${post.slug}`)}" data-nav-link>${escapeHtml(post.title)}</a></h3>
+                <p>${escapeHtml(post.excerpt)}</p>
+                <div class="card-footer">
+                  <span class="muted-small">${escapeHtml(post.author)}</span>
+                  <a href="${routeHref(`/blog/${post.slug}`)}" class="text-link" data-nav-link>
+                    Leer nota ${icons.arrowRight(15)}
+                  </a>
+                </div>
+              </div>
+            </article>
+          `
+            )
+            .join('')}
+        </div>
+
+        <div class="detail-box" style="margin-top:36px; background: var(--secondary);">
+          <h3>Cola Editorial en Revisión Científica</h3>
+          <ul class="check-list">
+            ${blogPipelineQueue
+              .map(
+                (q) =>
+                  `<li>${icons.alert(16)} <span><strong>${escapeHtml(q.id)}:</strong> ${escapeHtml(q.title)} — <em>${escapeHtml(q.status)}</em></span></li>`
+              )
+              .join('')}
+          </ul>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function renderBlogDetailPage(slug) {
+  const post = blogPosts.find((p) => p.slug === slug);
+  if (!post) return renderNotFoundPage();
+
+  return `
+    ${renderPageBanner({
+      eyebrow: `${post.category} · ${post.date}`,
+      title: post.title,
+      description: `${post.author} · ${post.readTime}`,
+      image: post.image,
+    })}
+    <section class="section">
+      <div class="container-shell" style="max-width: 860px;">
+        <div style="margin-bottom: 20px;">
+          <a href="${routeHref('/blog')}" class="text-link" data-nav-link>
+            ${icons.arrowLeft(15)} Volver a la bitácora
+          </a>
+        </div>
+        <img src="${assetUrl(post.image)}" alt="${escapeHtml(post.title)}" class="detail-hero-img" style="margin-bottom: 24px;" />
+        <div class="detail-box" style="display:grid; gap:16px; font-size:16px; line-height:1.7;">
+          ${post.content.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function renderInformacionPage() {
+  return `
+    ${renderPageBanner({
+      eyebrow: 'Estándares & Protocolos',
+      title: 'Metodología Geocientífica',
+      description:
+        'Lineamientos de geocronología, geofísica no invasiva y armonización cartográfica SGC – ICANH.',
+      image: '/assets/expedicion-el-hatico.webp',
+    })}
+    <section class="section">
+      <div class="container-shell">
+        <div class="grid-3">
+          ${scienceResources
+            .map(
+              (r) => `
+            <article class="card">
+              <div class="card-body">
+                <span class="mono-badge">${escapeHtml(r.category)}</span>
+                <h3><a href="${routeHref(`/ciencia/${r.slug}`)}" data-nav-link>${escapeHtml(r.title)}</a></h3>
+                <p>${escapeHtml(r.summary)}</p>
+                <div class="card-footer">
+                  <span class="muted-small">Protocolo verificado</span>
+                  <a href="${routeHref(`/ciencia/${r.slug}`)}" class="text-link" data-nav-link>Ver ficha ${icons.arrowRight(15)}</a>
+                </div>
+              </div>
+            </article>
+          `
+            )
+            .join('')}
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function renderCienciaDetailPage(slug) {
+  const res = scienceResources.find((r) => r.slug === slug);
+  if (!res) return renderNotFoundPage();
+
+  return `
+    ${renderPageBanner({
+      eyebrow: res.category,
+      title: res.title,
+      description: res.summary,
+      image: '/assets/expedicion-el-hatico.webp',
+    })}
+    <section class="section">
+      <div class="container-shell" style="max-width: 860px;">
+        <div style="margin-bottom: 20px;">
+          <a href="${routeHref('/informacion')}" class="text-link" data-nav-link>
+            ${icons.arrowLeft(15)} Volver a metodología
+          </a>
+        </div>
+        <div class="detail-box">
+          <h3>Especificaciones Técnicas</h3>
+          <ul class="check-list">
+            ${res.details.map((d) => `<li>${icons.check(16)} <span>${escapeHtml(d)}</span></li>`).join('')}
+          </ul>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function renderNosotrosPage() {
+  return `
+    ${renderPageBanner({
+      eyebrow: 'Equipo Multidisciplinario',
+      title: 'Geociencia Senior y Diseño Científico',
+      description:
+        'Combinamos experiencia de exploración petrolera en cuencas sedimentarias colombianas con arqueología preventiva y visualización digital.',
+      image: '/assets/desierto-campo-estratos.jpg',
+    })}
+    <section class="section">
+      <div class="container-shell">
+        <div class="grid-2" style="margin-bottom: 48px;">
+          ${teamMembers
+            .map(
+              (m) => `
+            <article class="card">
+              <div class="card-media">
+                <img src="${assetUrl(m.image)}" alt="${escapeHtml(m.name)}" loading="lazy" />
+              </div>
+              <div class="card-body">
+                <span class="mono-badge">${escapeHtml(m.role)}</span>
+                <h3>${escapeHtml(m.name)}</h3>
+                <p>${escapeHtml(m.bio)}</p>
+              </div>
+            </article>
+          `
+            )
+            .join('')}
+        </div>
+
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">Principios Operativos</div>
+            <h2>Ética de campo y rigor analítico</h2>
+          </div>
+        </div>
+        <div class="grid-3" style="margin-bottom: 48px;">
+          ${conservationValues
+            .map(
+              (v) => `
+            <div class="detail-box">
+              <h3>${escapeHtml(v.title)}</h3>
+              <p class="muted-small" style="font-size:14px;">${escapeHtml(v.description)}</p>
+            </div>
+          `
+            )
+            .join('')}
+        </div>
+
+        <div class="grid-2">
+          ${explorationReviews
+            .map(
+              (rev) => `
+            <blockquote class="detail-box" style="margin:0; background: var(--secondary);">
+              <p style="font-family: var(--font-display); font-size: 18px; margin-bottom: 10px;">${escapeHtml(rev.quote)}</p>
+              <footer class="muted-small">— ${escapeHtml(rev.author)}</footer>
+            </blockquote>
+          `
+            )
+            .join('')}
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function renderContactoPage() {
+  return `
+    ${renderPageBanner({
+      eyebrow: 'Canal Técnico Directo',
+      title: 'Contacto y Solicitud de Estudios',
+      description:
+        'Coordina una campaña de prospección geofísica, asesoría estratigráfica para PAP o una expedición académica.',
+      image: '/assets/hero.webp',
+    })}
+    <section class="section">
+      <div class="container-shell detail-layout">
+        <div class="detail-box">
+          <h3>Formulario de Requerimiento Técnico</h3>
+          ${renderContactForm()}
+        </div>
+        <aside class="sidebar-card">
+          <h3>Canales Oficiales</h3>
+          <dl class="kv-list">
+            <div class="kv-item">
+              <dt>WhatsApp Directo</dt>
+              <dd>${escapeHtml(WHATSAPP_DISPLAY)}</dd>
+            </div>
+            <div class="kv-item">
+              <dt>Correo Geocientífico</dt>
+              <dd>${escapeHtml(CONTACT_EMAIL)}</dd>
+            </div>
+            <div class="kv-item">
+              <dt>Cobertura</dt>
+              <dd>Todas las cuencas sedimentarias de Colombia</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+  `;
+}
+
+function renderPrivacidadPage() {
+  return `
+    ${renderPageBanner({
+      eyebrow: 'Gobernanza de Datos',
+      title: 'Privacidad y Custodia de Coordenadas',
+      description:
+        'Protegemos la ubicación exacta de sitios arqueológicos sensibles conforme a la legislación patrimonial colombiana.',
+      image: '/assets/guaviare-lindosa.jpg',
+    })}
+    <section class="section">
+      <div class="container-shell" style="max-width: 820px;">
+        <div class="detail-box" style="display:grid; gap:14px;">
+          <h3>Confidencialidad de Datos Arqueológicos y Geodésicos</h3>
+          <p>
+            Las coordenadas de alta precisión (MAGNA-SIRGAS / CTM12) de sitios arqueológicos, abrigos rocosos
+            y hallazgos fortuitos no se publican en abierto para prevenir guaquería o intervención no autorizada.
+          </p>
+          <p>
+            Los datos suministrados mediante formularios de contacto se utilizan exclusivamente para responder
+            requerimientos técnicos de consultoría, academia o expediciones autorizadas.
+          </p>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function renderNotFoundPage() {
+  return `
+    <section class="section">
+      <div class="container-shell" style="text-align:center; max-width: 600px;">
+        <span class="mono-badge">ERROR 404 · ESTRATO NO ENCONTRADO</span>
+        <h1 style="font-family:var(--font-display); font-size:38px; margin:16px 0 12px;">Ruta fuera de afloramiento</h1>
+        <p style="color:var(--muted-foreground); margin-bottom:24px;">
+          La página solicitada no existe en la cartografía actual de GEOARQCOL.
+        </p>
+        <a href="${routeHref('/')}" class="btn btn-primary" data-nav-link>Volver al inicio</a>
+      </div>
+    </section>
+  `;
+}
+
+function matchRoute(pathname) {
+  if (pathname === '/' || pathname === '/index.html') return renderHomePage();
+  if (pathname === '/expediciones') return renderExpedicionesPage();
+  if (pathname.startsWith('/expediciones/')) {
+    return renderExpedicionDetailPage(pathname.slice('/expediciones/'.length));
+  }
+  if (pathname === '/servicios') return renderServiciosPage();
+  if (pathname === '/experiencias') return renderExperienciasPage();
+  if (pathname.startsWith('/experiencias/')) {
+    return renderExperienciaDetailPage(pathname.slice('/experiencias/'.length));
+  }
+  if (pathname === '/instituciones') return renderInstitucionesPage();
+  if (pathname === '/destinos') return renderDestinosPage();
+  if (pathname.startsWith('/destinos/')) {
+    return renderDestinoDetailPage(pathname.slice('/destinos/'.length));
+  }
+  if (pathname === '/catalogo' || pathname === '/fosiles') return renderCatalogoPage();
+  if (pathname === '/blog') return renderBlogPage();
+  if (pathname.startsWith('/blog/')) {
+    return renderBlogDetailPage(pathname.slice('/blog/'.length));
+  }
+  if (pathname === '/informacion') return renderInformacionPage();
+  if (pathname.startsWith('/ciencia/')) {
+    return renderCienciaDetailPage(pathname.slice('/ciencia/'.length));
+  }
+  if (pathname === '/nosotros') return renderNosotrosPage();
+  if (pathname === '/contacto') return renderContactoPage();
+  if (pathname === '/privacidad') return renderPrivacidadPage();
+  return renderNotFoundPage();
+}
+
+function attachPageHandlers() {
+  const mobileToggle = document.getElementById('mobile-menu-toggle');
+  if (mobileToggle) {
+    mobileToggle.addEventListener('click', () => {
+      state.mobileMenuOpen = !state.mobileMenuOpen;
+      render(false, false);
+    });
+  }
+
+  document.querySelectorAll('[data-nav-link]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const href = link.getAttribute('href');
+      if (!href) return;
+      if (href.startsWith('http') || href.startsWith('mailto:')) return;
+      e.preventDefault();
+      let cleanPath = href.replace(/^#/, '');
+      if (BASE_PATH && cleanPath.startsWith(BASE_PATH)) {
+        cleanPath = cleanPath.slice(BASE_PATH.length) || '/';
+      }
+      navigate(cleanPath);
+    });
+  });
+
+  document.querySelectorAll('[data-audience-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.audienceMode = btn.getAttribute('data-audience-mode') || 'explorer';
+      render(false, false);
+    });
+  });
+
+  document.querySelectorAll('[data-horizon-code]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.activeHorizonCode = btn.getAttribute('data-horizon-code') || 'U-01';
+      render(false, false);
+    });
+  });
+
+  document.querySelectorAll('[data-exp-cat]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.activeExpeditionCategory = btn.getAttribute('data-exp-cat') || 'Todas';
+      render(false, false);
+    });
+  });
+
+  document.querySelectorAll('[data-exp-filter]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.activeExperienceFilter = btn.getAttribute('data-exp-filter') || 'Todas';
+      render(false, false);
+    });
+  });
+
+  document.querySelectorAll('[data-blog-cat]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.activeBlogCategory = btn.getAttribute('data-blog-cat') || 'Todas';
+      render(false, false);
+    });
+  });
+
+  const blogSearch = document.getElementById('blog-search-input');
+  if (blogSearch) {
+    blogSearch.addEventListener('input', (e) => {
+      state.blogSearch = e.target.value;
+      render(false, false);
+      const next = document.getElementById('blog-search-input');
+      if (next) {
+        next.focus();
+        next.setSelectionRange(next.value.length, next.value.length);
+      }
+    });
+  }
+
+  const periodSel = document.getElementById('filter-period');
+  const locSel = document.getElementById('filter-location');
+  const typeSel = document.getElementById('filter-type');
+  const resetBtn = document.getElementById('reset-catalog-filters');
+
+  if (periodSel) {
+    periodSel.addEventListener('change', (e) => {
+      state.catalogFilters.period = e.target.value;
+      updateCatalogQueryParams();
+      render(false, false);
+    });
+  }
+  if (locSel) {
+    locSel.addEventListener('change', (e) => {
+      state.catalogFilters.location = e.target.value;
+      updateCatalogQueryParams();
+      render(false, false);
+    });
+  }
+  if (typeSel) {
+    typeSel.addEventListener('change', (e) => {
+      state.catalogFilters.type = e.target.value;
+      updateCatalogQueryParams();
+      render(false, false);
+    });
+  }
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      state.catalogFilters = { period: '', location: '', type: '' };
+      updateCatalogQueryParams();
+      render(false, false);
+    });
+  }
+
+  attachContactFormHandlers();
+}
+
+function render(scrollTop = false, moveFocus = false) {
+  const { pathname, search } = getCurrentRoute();
+  if (pathname === '/catalogo' || pathname === '/fosiles') {
+    syncCatalogFiltersFromUrl(search);
+  }
+  const app = document.getElementById('app');
+  if (!app) return;
+
+  app.innerHTML = `
+    ${renderHeader(pathname, state.mobileMenuOpen)}
+    <main id="main-content" tabindex="-1">
+      ${matchRoute(pathname)}
+    </main>
+    ${renderFooter()}
+  `;
+
+  attachPageHandlers();
+
+  if (scrollTop) {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  if (moveFocus) {
+    const main = document.getElementById('main-content');
+    if (main) main.focus({ preventScroll: true });
+  }
+}
+
+window.addEventListener('popstate', () => render(false, false));
+window.addEventListener('hashchange', () => render(false, false));
+
+render(false, false);
