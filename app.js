@@ -1,4 +1,4 @@
-import { icons } from './icons.js?v=20261209c';
+import { icons } from './icons.js?v=20261209d';
 import {
   WHATSAPP_DISPLAY,
   CONTACT_EMAIL,
@@ -18,7 +18,7 @@ import {
   blogPipelineQueue,
   scienceResources,
   explorationReviews,
-} from './data.js?v=20261209c';
+} from './data.js?v=20261209d';
 import {
   BASE_PATH,
   assetUrl,
@@ -34,7 +34,7 @@ import {
   renderDestinationCard,
   renderContactForm,
   attachContactFormHandlers,
-} from './components.js?v=20261209c';
+} from './components.js?v=20261209d';
 
 if (window.location.search[1] === '/') {
   const decoded = window.location.search
@@ -121,6 +121,8 @@ function renderStratigraphicColumn() {
       (h) => `
       <button
         type="button"
+        role="tab"
+        aria-selected="${h.code === active.code ? 'true' : 'false'}"
         class="strat-layer-btn ${h.code === active.code ? 'is-active' : ''}"
         style="border-left-color: ${h.swatch};"
         data-horizon-code="${h.code}"
@@ -563,8 +565,12 @@ function renderExperienciasPage() {
             .map(
               (s) => `
             <article class="card">
+              <a href="${routeHref(`/experiencias/${s.slug}`)}" class="card-media" data-nav-link>
+                <img src="${assetUrl(s.image)}" alt="${escapeHtml(s.title)}" loading="lazy" />
+                <span class="card-chip">${escapeHtml(s.filter)}</span>
+              </a>
+              ${s.imageCredit ? `<div class="card-credit">${escapeHtml(s.imageCredit)}</div>` : ''}
               <div class="card-body">
-                <span class="mono-badge">${escapeHtml(s.filter)}</span>
                 <h3><a href="${routeHref(`/experiencias/${s.slug}`)}" data-nav-link>${escapeHtml(s.title)}</a></h3>
                 <p>${escapeHtml(s.summary)}</p>
                 <div class="card-footer">
@@ -802,6 +808,10 @@ function renderCatalogoPage() {
           </label>
           <button type="button" id="reset-catalog-filters" class="btn btn-outline">Limpiar</button>
         </div>
+
+        <p class="muted-small" style="margin-bottom: 18px;">
+          Mostrando <strong>${filtered.length}</strong> de <strong>${fossilsCatalog.length}</strong> registros geoarqueológicos.
+        </p>
 
         <div class="grid-3">
           ${
@@ -1323,11 +1333,27 @@ function attachPageHandlers() {
   attachContactFormHandlers();
 }
 
+function getPageTitle(pathname) {
+  if (pathname === '/' || pathname === '/index.html') return 'Geoarqueología, Estratigrafía y Patrimonio | GEOARQCOL';
+  if (pathname.startsWith('/expediciones')) return 'Expediciones Geoarqueológicas | GEOARQCOL';
+  if (pathname.startsWith('/servicios') || pathname.startsWith('/experiencias')) return 'Servicios Geocientíficos y Geofísicos | GEOARQCOL';
+  if (pathname === '/instituciones') return 'Alianzas Institucionales y PAP | GEOARQCOL';
+  if (pathname.startsWith('/destinos')) return 'Cuencas y Territorios | GEOARQCOL';
+  if (pathname === '/catalogo' || pathname === '/fosiles') return 'Catálogo Geoarqueológico | GEOARQCOL';
+  if (pathname.startsWith('/blog')) return 'Bitácora Geoarqueológica | GEOARQCOL';
+  if (pathname === '/informacion' || pathname.startsWith('/ciencia')) return 'Metodología Geocientífica | GEOARQCOL';
+  if (pathname === '/nosotros') return 'Equipo Multidisciplinario | GEOARQCOL';
+  if (pathname === '/contacto') return 'Contacto Técnico | GEOARQCOL';
+  if (pathname === '/privacidad') return 'Privacidad y Custodia | GEOARQCOL';
+  return 'GEOARQCOL · Geoarqueología de Colombia';
+}
+
 function render(scrollTop = false, moveFocus = false) {
   const { pathname, search } = getCurrentRoute();
   if (pathname === '/catalogo' || pathname === '/fosiles') {
     syncCatalogFiltersFromUrl(search);
   }
+  document.title = getPageTitle(pathname);
   const app = document.getElementById('app');
   if (!app) return;
 

@@ -1,5 +1,5 @@
-import { brandMarkSvg, icons, topoArtwork } from './icons.js?v=20261209c';
-import { navItems, footerLinks, WHATSAPP_DISPLAY, WHATSAPP_URL, CONTACT_EMAIL } from './data.js?v=20261209c';
+import { brandMarkSvg, icons, topoArtwork } from './icons.js?v=20261209d';
+import { navItems, footerLinks, WHATSAPP_DISPLAY, WHATSAPP_URL, CONTACT_EMAIL } from './data.js?v=20261209d';
 
 export function escapeHtml(str) {
   return String(str)
@@ -209,6 +209,7 @@ export function renderAudienceBar(audienceMode) {
         <button
           type="button"
           class="audience-btn ${audienceMode === 'explorer' ? 'is-active' : ''}"
+          aria-pressed="${audienceMode === 'explorer' ? 'true' : 'false'}"
           data-audience-mode="explorer"
         >
           Explorador / Divulgación
@@ -216,6 +217,7 @@ export function renderAudienceBar(audienceMode) {
         <button
           type="button"
           class="audience-btn ${audienceMode === 'scientific' ? 'is-active' : ''}"
+          aria-pressed="${audienceMode === 'scientific' ? 'true' : 'false'}"
           data-audience-mode="scientific"
         >
           Técnico / Geocientífico

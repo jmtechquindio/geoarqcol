@@ -282,7 +282,7 @@ export const expeditions = [
       'Equipos de comunicación satelital de respaldo y botiquín de selva.',
     ],
     transparencyNote:
-      'Sugeto a calendario hidrológico (ventana de aguas bajas) y autorización expresa del resguardo indígena.',
+      'Sujeto a calendario hidrológico (ventana de aguas bajas) y autorización expresa del resguardo indígena.',
     communityImpact:
       'Modelo de gobernanza comunitaria integral: la comunidad define rutas, tiempos y custodia de los registros.',
   },
