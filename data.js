@@ -114,6 +114,7 @@ export const expeditions = [
     groupSize: 'Máx. 8 participantes',
     stratigraphicUnit: 'Grupo Chiribiquete / Fm. Araracuara (Paleozoico) + Paleosuelos Holocenos',
     image: '/assets/guaviare-lindosa.jpg',
+    imageCredit: 'Ref: Archivo de campo GEOARQCOL · Serranía de La Lindosa',
     explorerSummary:
       'Recorrido guiado por geólogos y baquianos locales por los abrigos rocosos de Cerro Azul y Nuevo Tolima, leyendo cómo las antiguas mesas de arenisca preservaron miles de pictogramas.',
     scientificSummary:
@@ -143,7 +144,8 @@ export const expeditions = [
     difficulty: 'Baja-Moderada · Senderos andinos',
     groupSize: 'Máx. 12 participantes',
     stratigraphicUnit: 'Fm. Arenisca Dura (Cretácico) y Fm. Sabana / Chía (Cuaternario)',
-    image: '/assets/expedicion-el-hatico.webp',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Rocas_de_Suesca.JPG/1280px-Rocas_de_Suesca.JPG',
+    imageCredit: 'Ref: Petruss · Wikimedia Commons (CC BY-SA 3.0)',
     explorerSummary:
       'Viaje al origen del poblamiento andino: caminamos frente a los farallones donde el antiguo lago de la Sabana de Bogotá se drenó y dejó refugios naturales para los primeros cazadores-recolectores.',
     scientificSummary:
@@ -174,6 +176,7 @@ export const expeditions = [
     groupSize: 'Máx. 10 participantes',
     stratigraphicUnit: 'Grupo Honda (Mioceno Medio) y Terrazas Aluviales Cuaternarias',
     image: '/assets/desierto-tatacoa.jpg',
+    imageCredit: 'Ref: Archivo de campo GEOARQCOL · Desierto de La Tatacoa',
     explorerSummary:
       'Lectura a cielo abierto de cárcavas rojas y grises para entender cómo evolucionaron los ríos antiguos, qué rocas quedaron expuestas y cómo la erosión revela la historia de la cuenca.',
     scientificSummary:
@@ -202,7 +205,8 @@ export const expeditions = [
     difficulty: 'Baja-Moderada',
     groupSize: 'Máx. 10 participantes',
     stratigraphicUnit: 'Ignimbritas, tobas andesíticas y flujos lávicos Plio-Cuaternarios',
-    image: '/assets/desierto-campo-estratos.jpg',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Parque_Arqueol%C3%B3gico_de_San_Agust%C3%ADn-Mesita_A_12.jpg/1280px-Parque_Arqueol%C3%B3gico_de_San_Agust%C3%ADn-Mesita_A_12.jpg',
+    imageCredit: 'Ref: Bernard Gagnon · Wikimedia Commons (CC BY-SA 4.0)',
     explorerSummary:
       'Descubre la geología detrás de las esculturas monumentales: por qué los antiguos escultores eligieron ciertas rocas volcánicas, cómo las tallaron y qué amenazas climáticas enfrentan hoy.',
     scientificSummary:
@@ -232,6 +236,7 @@ export const expeditions = [
     groupSize: 'Máx. 10 participantes',
     stratigraphicUnit: 'Fm. Jordán, Fm. Los Santos, Fm. Rosablanca y Fm. Paja',
     image: '/assets/chicamocha-canon.jpg',
+    imageCredit: 'Ref: Archivo de campo GEOARQCOL · Cañón del Chicamocha',
     explorerSummary:
       'Descenso por más de 150 millones de años de historia geológica siguiendo las rutas empedradas que conectaron los asentamientos guane entre mesetas y terrazas del cañón.',
     scientificSummary:
@@ -261,6 +266,7 @@ export const expeditions = [
     groupSize: 'Máx. 6 participantes',
     stratigraphicUnit: 'Basamento Precámbrico / Cuarcitas Paleoproterozoicas',
     image: '/assets/vaupes-jirijirimo.jpg',
+    imageCredit: 'Ref: Archivo de campo GEOARQCOL · Raudal del Jirijirimo',
     explorerSummary:
       'Expedición fluvial en territorio indígena hacia saltos de roca milenaria donde las aguas negras del río esculpen cuarcitas y revelan petroglifos visibles solo en estiaje.',
     scientificSummary:
@@ -290,7 +296,8 @@ export const experiences = [
     subtitle: 'Radiografía del subsuelo antes de abrir una sola cuadrícula',
     summary:
       'Integración de Georradar (antenas 250–400 MHz) y Tomografía de Resistividad Eléctrica (ERT) para detectar pisos enterrados, estructuras líticas, paleocanales y tumbas sin alterar el contexto.',
-    image: '/assets/desierto-conglomerado.jpg',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Ground_Penetrating_Radar_in_use.jpg/1280px-Ground_Penetrating_Radar_in_use.jpg',
+    imageCredit: 'Ref: The Charles Machine Works · Wikimedia Commons (CC BY-SA 2.0)',
     deliverables: [
       'Perfiles radargramétricos geo-referenciados (RTK) con modelo de velocidades.',
       'Secciones 2D/3D de resistividad aparente e invertida.',
@@ -305,7 +312,8 @@ export const experiences = [
     subtitle: 'Lectura cronológica y ambiental de perfiles arqueológicos',
     summary:
       'Descripción estándar bajo norma internacional de horizontes de suelo, facies deposicionales, discordancias y procesos post-deposicionales (bioturbación, coluviación, licuefacción).',
-    image: '/assets/desierto-atardecer-montana.jpg',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Archaeological_stratigraphy_at_Goosehill_Camp.jpg/1280px-Archaeological_stratigraphy_at_Goosehill_Camp.jpg',
+    imageCredit: 'Ref: Ethan Doyle White · Wikimedia Commons (CC BY-SA 3.0)',
     deliverables: [
       'Columnas estratigráficas digitales a escala 1:10 / 1:20.',
       'Análisis granulométrico, color Munsell, pH y materia orgánica.',
@@ -320,7 +328,8 @@ export const experiences = [
     subtitle: 'Trazabilidad geológica de artefactos, cerámicas y pigmentos',
     summary:
       'Determinación mineralógica de artefactos líticos, desgrasantes cerámicos y pigmentos minerales para reconstruir redes de intercambio prehispánico entre cuencas.',
-    image: '/assets/desierto-canon-caminante.jpg',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Rock_thin_section_andesite.jpg/1280px-Rock_thin_section_andesite.jpg',
+    imageCredit: 'Ref: Cheryl Cameron · USGS / Wikimedia Commons (Dominio público)',
     deliverables: [
       'Descripción petrográfica en sección delgada (luz polarizada).',
       'Caracterización geoquímica elemental no destructiva (FRX portátil).',
@@ -336,6 +345,7 @@ export const experiences = [
     summary:
       'Acompañamiento técnico para proyectos lineales, energéticos y de infraestructura: zonificación de potencial geoarqueológico y manejo de hallazgos fortuitos.',
     image: '/assets/desierto-cresta-expedicionarios.jpg',
+    imageCredit: 'Ref: Archivo de campo GEOARQCOL · Prospección regional',
     deliverables: [
       'Modelos predictivos de potencial arqueológico basados en geomorfología.',
       'Anexos técnicos de geología del Cuaternario para informes ICANH.',
@@ -377,7 +387,8 @@ export const destinations = [
       'Graben interandino con registro excepcional de terrazas fluviales cuaternarias, abanicos aluviales y afloramientos neógenos del Grupo Honda.',
     geology: 'Basamento ígneo-metamórfico cubierto por secuencias cretácicas marinas y molasas continentales cenozoicas.',
     sites: 'La Tatacoa, Pubenza, El Hatico, San Agustín (Alto Magdalena)',
-    image: '/assets/desierto-tatacoa.jpg',
+    image: '/assets/desierto-atardecer-montana.jpg',
+    imageCredit: 'Ref: Archivo de campo GEOARQCOL · Valle Superior del Magdalena',
   },
   {
     slug: 'cordillera-oriental-altiplano',
@@ -387,7 +398,8 @@ export const destinations = [
       'Cuenca lacustre pleistocena rodeada de escarpes de areniscas cretácicas (Grupo Guadalupe) que albergan los abrigos rocosos más emblemáticos del país.',
     geology: 'Cinturón plegado y cabalgado con secuencias cretácico-paleógenas y rellenos lacustres cuaternarios.',
     sites: 'El Abra, Tequendama, Tibitó, Cañón del Chicamocha',
-    image: '/assets/chicamocha-canon.jpg',
+    image: '/assets/expedicion-el-hatico.webp',
+    imageCredit: 'Ref: Archivo de campo GEOARQCOL · Cordillera Oriental',
   },
   {
     slug: 'escudo-guayanes-amazonia',
@@ -397,7 +409,8 @@ export const destinations = [
       'Tepuyes y mesetas residuales de areniscas paleozoicas sobre basamento precámbrico, con los mayores conjuntos de arte rupestre de Suramérica.',
     geology: 'Cratón Amazónico / Escudo de Guyana con cuarcitas, migmatitas y cobertera sedimentaria subhorizontal.',
     sites: 'Serranía de La Lindosa, Chiribiquete (zona de amortiguamiento), Raudales del Jirijirimo',
-    image: '/assets/guaviare-lindosa.jpg',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Parque_Nacional_Natural_Serran%C3%ADa_de_Chiribiquete.jpg/1280px-Parque_Nacional_Natural_Serran%C3%ADa_de_Chiribiquete.jpg',
+    imageCredit: 'Ref: Ministerio de Ambiente de Colombia · Wikimedia Commons (CC BY-SA 4.0)',
   },
   {
     slug: 'macizo-colombiano',
@@ -407,7 +420,8 @@ export const destinations = [
       'Complejo volcánico e intrusivo donde nacen los ríos Magdalena y Cauca; fuente de tobas, andesitas y basaltos trabajados por la cultura agustiniana.',
     geology: 'Arco magmático cenozoico con ignimbritas, flujos piroclásticos y valles encajonados.',
     sites: 'San Agustín, Isnos, Lavapatas, Alto de los Ídolos',
-    image: '/assets/vaupes-jirijirimo.jpg',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Parque_Arqueol%C3%B3gico_de_San_Agust%C3%ADn_02.jpg/1280px-Parque_Arqueol%C3%B3gico_de_San_Agust%C3%ADn_02.jpg',
+    imageCredit: 'Ref: Bernard Gagnon · Wikimedia Commons (CC BY-SA 4.0)',
   },
 ];
 
@@ -423,7 +437,8 @@ export const fossilsCatalog = [
     lithology: 'Arenisca de labor (Guadalupe) con relleno limo-arcilloso y ceniza volcánica',
     summary:
       'Secuencia estratigráfica de referencia para el poblamiento temprano de los Andes orientales, con artefactos abrienses en chert local.',
-    image: '/assets/expedicion-el-hatico.webp',
+    image: '/assets/desierto-campo-estratos.jpg',
+    imageCredit: 'Ref: Archivo de campo GEOARQCOL · Secuencia estratigráfica',
     status: 'Verificado · ICANH / SGC',
   },
   {
@@ -437,7 +452,8 @@ export const fossilsCatalog = [
     lithology: 'Arenisca cuarcítica de grano medio con cemento silíceo y óxidos de Fe',
     summary:
       'Murales monumentales ejecutados con mezclas minerales ricas en hematita, estabilizados naturalmente por pátinas de sílice amorfa.',
-    image: '/assets/guaviare-lindosa.jpg',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/1/10/Chiribiquete_view.jpg',
+    imageCredit: 'Ref: Carlos Castaño Uribe · Wikimedia Commons (CC BY-SA 3.0)',
     status: 'Verificado · Inventario Regional',
   },
   {
@@ -451,7 +467,8 @@ export const fossilsCatalog = [
     lithology: 'Conglomerados polimícticos, areniscas arcósicas y paleosuelos rojos',
     summary:
       'Contacto discordante entre secuencias fluviales miocenas y terrazas recientes con clastos de chert y cuarzo usados en talla lítica.',
-    image: '/assets/desierto-tatacoa.jpg',
+    image: '/assets/desierto-conglomerado.jpg',
+    imageCredit: 'Ref: Archivo de campo GEOARQCOL · Conglomerados Grupo Honda',
     status: 'Verificado · SGC Plancha 303',
   },
   {
@@ -465,7 +482,8 @@ export const fossilsCatalog = [
     lithology: 'Toba andesítica porfirítica y basalto vesicular de grano fino',
     summary:
       'Selección deliberada de rocas volcánicas con equilibrio óptimo entre trabajabilidad en cantera y resistencia a la meteorización tropical.',
-    image: '/assets/desierto-campo-estratos.jpg',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Parque_Arqueol%C3%B3gico_de_San_Agust%C3%ADn-Mesita_A_12.jpg/1280px-Parque_Arqueol%C3%B3gico_de_San_Agust%C3%ADn-Mesita_A_12.jpg',
+    imageCredit: 'Ref: Bernard Gagnon · Wikimedia Commons (CC BY-SA 4.0)',
     status: 'Verificado · Parque Arqueológico',
   },
   {
@@ -480,6 +498,7 @@ export const fossilsCatalog = [
     summary:
       'Grabados ejecutados por percusión sobre superficies pulidas por abrasión hidráulica estacional en aguas negras amazónicas.',
     image: '/assets/vaupes-jirijirimo.jpg',
+    imageCredit: 'Ref: Archivo de campo GEOARQCOL · Cuarcitas del Vaupés',
     status: 'En documentación comunitaria',
   },
   {
@@ -493,7 +512,8 @@ export const fossilsCatalog = [
     lithology: 'Areniscas cuarzosas, calizas fosilíferas y lutitas negras',
     summary:
       'Afloramientos aprovechados para la extracción de lajas de construcción en caminos reales y terrazas agrícolas guane.',
-    image: '/assets/chicamocha-canon.jpg',
+    image: '/assets/desierto-canon-caminante.jpg',
+    imageCredit: 'Ref: Archivo de campo GEOARQCOL · Perfil estructural',
     status: 'Verificado · SGC',
   },
 ];
@@ -514,7 +534,8 @@ export const blogPosts = [
     date: '2026-11-18',
     readTime: '7 min lectura',
     author: 'Dirección Geocientífica · GEOARQCOL',
-    image: '/assets/desierto-conglomerado.jpg',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Ground-penetrating_radar_survey_at_Tav%C5%9Fanl%C4%B1_H%C3%B6y%C3%BCk_%28Fidan_2021%2C_Figure_4%29.jpg/1280px-Ground-penetrating_radar_survey_at_Tav%C5%9Fanl%C4%B1_H%C3%B6y%C3%BCk_%28Fidan_2021%2C_Figure_4%29.jpg',
+    imageCredit: 'Ref: Erkan Fidan · Wikimedia Commons (CC BY 4.0)',
     excerpt:
       'Cómo calibrar la constante dieléctrica en suelos aluviales húmedos para distinguir anomalías antrópicas de lentes naturales de grava.',
     content: [
@@ -530,7 +551,8 @@ export const blogPosts = [
     date: '2026-10-29',
     readTime: '6 min lectura',
     author: 'Equipo de Petrología y Patrimonio',
-    image: '/assets/guaviare-lindosa.jpg',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/8/88/Hematite-Rutile-57088.jpg',
+    imageCredit: 'Ref: Robert M. Lavinsky · Wikimedia Commons (CC BY-SA 3.0)',
     excerpt:
       'Por qué la hematita anhidra y las costras silíceas naturales explican la extraordinaria conservación de los murales rupestres del Guaviare.',
     content: [
@@ -546,7 +568,8 @@ export const blogPosts = [
     date: '2026-10-12',
     readTime: '8 min lectura',
     author: 'Dirección Geocientífica · GEOARQCOL',
-    image: '/assets/expedicion-el-hatico.webp',
+    image: '/assets/desierto-carcavas-nube.jpg',
+    imageCredit: 'Ref: Archivo de campo GEOARQCOL · Horizontes lacustres y coluviales',
     excerpt:
       'De las facies lacustres del Pleistoceno Tardío a los andosoles holocenos: lectura geológica del poblamiento temprano en la Sabana de Bogotá.',
     content: [
@@ -561,7 +584,8 @@ export const blogPosts = [
     date: '2026-09-25',
     readTime: '5 min lectura',
     author: 'Consultoría Geoarqueológica',
-    image: '/assets/chicamocha-canon.jpg',
+    image: '/assets/desierto-cresta-expedicionarios.jpg',
+    imageCredit: 'Ref: Archivo de campo GEOARQCOL · Diagnóstico en campo',
     excerpt:
       'Por qué confundir depósitos coluviales recientes con horizontes estériles altera la zonificación de potencial arqueológico en obras de infraestructura.',
     content: [

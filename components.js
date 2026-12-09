@@ -17,6 +17,7 @@ export const BASE_PATH =
 
 export function assetUrl(path) {
   if (!path) return path;
+  if (/^https?:\/\//i.test(path)) return path;
   if (window.location.protocol === 'file:') {
     return path.startsWith('/') ? `.${path}` : path;
   }
@@ -233,6 +234,7 @@ export function renderExpeditionCard(exp, audienceMode = 'explorer') {
         <img src="${assetUrl(exp.image)}" alt="${escapeHtml(exp.title)}" loading="lazy" />
         <span class="card-chip">${escapeHtml(exp.duration)}</span>
       </a>
+      ${exp.imageCredit ? `<div class="card-credit">${escapeHtml(exp.imageCredit)}</div>` : ''}
       <div class="card-body">
         <div class="card-meta">
           <span>${icons.mapPin(14)} ${escapeHtml(exp.region)}</span>
@@ -260,6 +262,7 @@ export function renderDestinationCard(dest) {
         <img src="${assetUrl(dest.image)}" alt="${escapeHtml(dest.name)}" loading="lazy" />
         <span class="card-chip">${escapeHtml(dest.region)}</span>
       </a>
+      ${dest.imageCredit ? `<div class="card-credit">${escapeHtml(dest.imageCredit)}</div>` : ''}
       <div class="card-body">
         <h3>
           <a href="${routeHref(`/destinos/${dest.slug}`)}" data-nav-link>${escapeHtml(dest.name)}</a>

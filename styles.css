@@ -623,6 +623,27 @@ figure {
   padding: 4px 10px;
   border-radius: 4px;
 }
+.card-credit,
+.image-credit {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--muted-foreground);
+  background: var(--muted);
+  padding: 6px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.detail-figure {
+  margin: 0;
+}
+.detail-figure .image-credit {
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+}
+.detail-figure .detail-hero-img {
+  border-radius: 8px 8px 0 0;
+}
 .card-body {
   padding: 20px;
   display: flex;

@@ -195,6 +195,7 @@ function renderHomePage() {
           <img src="${assetUrl(s.image)}" alt="${escapeHtml(s.title)}" loading="lazy" />
           <span class="card-chip">${escapeHtml(s.filter)}</span>
         </a>
+        ${s.imageCredit ? `<div class="card-credit">${escapeHtml(s.imageCredit)}</div>` : ''}
         <div class="card-body">
           <h3><a href="${routeHref(`/experiencias/${s.slug}`)}" data-nav-link>${escapeHtml(s.title)}</a></h3>
           <div class="strat-pill">${icons.radar(13)} ${escapeHtml(s.spec)}</div>
@@ -411,7 +412,10 @@ function renderExpedicionDetailPage(slug) {
         ${renderAudienceBar(state.audienceMode)}
         <div class="detail-layout">
           <div class="detail-main">
-            <img src="${assetUrl(exp.image)}" alt="${escapeHtml(exp.title)}" class="detail-hero-img" />
+            <figure class="detail-figure">
+              <img src="${assetUrl(exp.image)}" alt="${escapeHtml(exp.title)}" class="detail-hero-img" />
+              ${exp.imageCredit ? `<figcaption class="image-credit">${escapeHtml(exp.imageCredit)}</figcaption>` : ''}
+            </figure>
             <div class="detail-box">
               <h3>Enfoque Geoarqueológico</h3>
               <p style="margin-bottom: 14px;">${escapeHtml(summary)}</p>
@@ -484,6 +488,7 @@ function renderServiciosPage() {
           <img src="${assetUrl(s.image)}" alt="${escapeHtml(s.title)}" loading="lazy" />
           <span class="card-chip">${escapeHtml(s.filter)}</span>
         </a>
+        ${s.imageCredit ? `<div class="card-credit">${escapeHtml(s.imageCredit)}</div>` : ''}
         <div class="card-body">
           <h3><a href="${routeHref(`/experiencias/${s.slug}`)}" data-nav-link>${escapeHtml(s.title)}</a></h3>
           <div class="strat-pill">${icons.radar(13)} ${escapeHtml(s.spec)}</div>
@@ -597,7 +602,10 @@ function renderExperienciaDetailPage(slug) {
         </div>
         <div class="detail-layout">
           <div class="detail-main">
-            <img src="${assetUrl(item.image)}" alt="${escapeHtml(item.title)}" class="detail-hero-img" />
+            <figure class="detail-figure">
+              <img src="${assetUrl(item.image)}" alt="${escapeHtml(item.title)}" class="detail-hero-img" />
+              ${item.imageCredit ? `<figcaption class="image-credit">${escapeHtml(item.imageCredit)}</figcaption>` : ''}
+            </figure>
             <div class="detail-box">
               <h3>Alcance Técnico</h3>
               <p>${escapeHtml(item.summary)}</p>
@@ -708,7 +716,10 @@ function renderDestinoDetailPage(slug) {
         </div>
         <div class="detail-layout">
           <div class="detail-main">
-            <img src="${assetUrl(dest.image)}" alt="${escapeHtml(dest.name)}" class="detail-hero-img" />
+            <figure class="detail-figure">
+              <img src="${assetUrl(dest.image)}" alt="${escapeHtml(dest.name)}" class="detail-hero-img" />
+              ${dest.imageCredit ? `<figcaption class="image-credit">${escapeHtml(dest.imageCredit)}</figcaption>` : ''}
+            </figure>
             <div class="detail-box">
               <h3>Marco Tectono-Estratigráfico</h3>
               <p>${escapeHtml(dest.geology)}</p>
@@ -803,6 +814,7 @@ function renderCatalogoPage() {
                   <img src="${assetUrl(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" />
                   <span class="card-chip">${escapeHtml(item.id)} · ${escapeHtml(item.period)}</span>
                 </div>
+                ${item.imageCredit ? `<div class="card-credit">${escapeHtml(item.imageCredit)}</div>` : ''}
                 <div class="card-body">
                   <div class="card-meta">
                     <span>${icons.mapPin(13)} ${escapeHtml(item.location)}</span>
@@ -885,6 +897,7 @@ function renderBlogPage() {
                 <img src="${assetUrl(post.image)}" alt="${escapeHtml(post.title)}" loading="lazy" />
                 <span class="card-chip">${escapeHtml(post.category)}</span>
               </a>
+              ${post.imageCredit ? `<div class="card-credit">${escapeHtml(post.imageCredit)}</div>` : ''}
               <div class="card-body">
                 <div class="card-meta">
                   <span>${icons.clock(13)} ${escapeHtml(post.date)} · ${escapeHtml(post.readTime)}</span>
@@ -938,7 +951,10 @@ function renderBlogDetailPage(slug) {
             ${icons.arrowLeft(15)} Volver a la bitácora
           </a>
         </div>
-        <img src="${assetUrl(post.image)}" alt="${escapeHtml(post.title)}" class="detail-hero-img" style="margin-bottom: 24px;" />
+        <figure class="detail-figure" style="margin-bottom: 24px;">
+          <img src="${assetUrl(post.image)}" alt="${escapeHtml(post.title)}" class="detail-hero-img" />
+          ${post.imageCredit ? `<figcaption class="image-credit">${escapeHtml(post.imageCredit)}</figcaption>` : ''}
+        </figure>
         <div class="detail-box" style="display:grid; gap:16px; font-size:16px; line-height:1.7;">
           ${post.content.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
         </div>
