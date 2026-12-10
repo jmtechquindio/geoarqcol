@@ -953,6 +953,62 @@ figure {
   font-weight: 600;
 }
 
+/* Interactive Quiz (Aula) */
+.quiz-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.quiz-card {
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 18px;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+.quiz-question {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.quiz-options {
+  display: grid;
+  gap: 8px;
+}
+.quiz-opt-btn {
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--background);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.quiz-opt-btn:hover {
+  background: var(--secondary);
+}
+.quiz-opt-btn.is-correct {
+  background: oklch(93% 0.045 148);
+  border-color: oklch(48% 0.12 148);
+  color: oklch(24% 0.06 148);
+  font-weight: 600;
+}
+.quiz-opt-btn.is-wrong {
+  background: oklch(94% 0.04 25);
+  border-color: oklch(55% 0.16 25);
+  color: oklch(30% 0.08 25);
+}
+.quiz-explanation {
+  font-size: 13px;
+  color: var(--foreground);
+  background: var(--secondary);
+  border-left: 3px solid var(--primary);
+  padding: 10px 12px;
+  border-radius: 4px;
+}
+
 /* Footer */
 .site-footer {
   background: oklch(17% 0.024 235);
@@ -1061,6 +1117,7 @@ figure {
   .discipline-grid,
   .grid-3,
   .grid-2,
+  .quiz-grid,
   .form-row,
   .catalog-filters {
     grid-template-columns: 1fr;

@@ -1,5 +1,5 @@
-import { brandMarkSvg, icons, topoArtwork } from './icons.js?v=20261209d';
-import { navItems, footerLinks, WHATSAPP_DISPLAY, WHATSAPP_URL, CONTACT_EMAIL } from './data.js?v=20261209d';
+import { brandMarkSvg, icons, topoArtwork } from './icons.js?v=20261209e';
+import { navItems, footerLinks, WHATSAPP_DISPLAY, WHATSAPP_URL, CONTACT_EMAIL } from './data.js?v=20261209e';
 
 export function escapeHtml(str) {
   return String(str)
@@ -163,8 +163,8 @@ export function renderFooter() {
             </div>
           </div>
           <p class="footer-desc">
-            Plataforma de geoarqueología aplicada en Colombia. Integramos estratigrafía de cuencas,
-            geofísica no invasiva (GPR/ERT) y petrología lítica bajo estándares SGC e ICANH.
+            Plataforma educativa y de divulgación geoarqueológica en Colombia. Enseñamos cómo la
+            estratigrafía, la geofísica no invasiva y la petrología ayudan a comprender y proteger el patrimonio.
           </p>
           <div class="footer-meta">
             <span>${icons.mapPin(15)} Bogotá D.C. &amp; Cuencas de Colombia</span>
@@ -287,7 +287,7 @@ export function renderWhatsAppCta({ title, description, message }) {
       ${topoArtwork}
       <div class="container-shell cta-band-inner">
         <div>
-          <div class="eyebrow">Asesoría Geocientífica Directa</div>
+          <div class="eyebrow">Apropiación Social y Academia</div>
           <h2>${escapeHtml(title)}</h2>
           <p>${escapeHtml(description)}</p>
         </div>
@@ -298,10 +298,10 @@ export function renderWhatsAppCta({ title, description, message }) {
             rel="noreferrer"
             class="btn btn-primary btn-lg"
           >
-            ${icons.whatsapp()} Hablar con Geología Senior
+            ${icons.whatsapp()} Escribir al equipo docente
           </a>
           <a href="${routeHref('/contacto')}" class="btn btn-outline-light btn-lg" data-nav-link>
-            Formulario técnico
+            Formulario académico
           </a>
         </div>
       </div>
@@ -324,12 +324,12 @@ export function renderContactForm(prefillSubject = '') {
       </div>
       <div class="form-row">
         <label>
-          <span>Tipo de requerimiento</span>
+          <span>Tipo de interés educativo</span>
           <select name="service">
-            <option value="Prospección GPR / ERT">Prospección Geofísica (GPR / ERT)</option>
-            <option value="Estratigrafía y PAP ICANH">Estratigrafía del Cuaternario / PAP ICANH</option>
-            <option value="Petrología Lítica">Petrología Lítica y Proveniencia</option>
-            <option value="Expedición Académica o de Campo">Expedición Geoarqueológica de Campo</option>
+            <option value="Charla o taller universitario / escolar">Charla o taller universitario / escolar</option>
+            <option value="Salida pedagógica de campo">Salida pedagógica de campo</option>
+            <option value="Material didáctico y guías SGC/ICANH">Material didáctico y guías SGC/ICANH</option>
+            <option value="Red de vigías del patrimonio">Red de vigías del patrimonio y museos</option>
           </select>
         </label>
         <label>

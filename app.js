@@ -1,4 +1,4 @@
-import { icons } from './icons.js?v=20261209d';
+import { icons } from './icons.js?v=20261209e';
 import {
   WHATSAPP_DISPLAY,
   CONTACT_EMAIL,
@@ -18,7 +18,9 @@ import {
   blogPipelineQueue,
   scienceResources,
   explorationReviews,
-} from './data.js?v=20261209d';
+  glossaryTerms,
+  educationalQuiz,
+} from './data.js?v=20261209e';
 import {
   BASE_PATH,
   assetUrl,
@@ -34,7 +36,7 @@ import {
   renderDestinationCard,
   renderContactForm,
   attachContactFormHandlers,
-} from './components.js?v=20261209d';
+} from './components.js?v=20261209e';
 
 if (window.location.search[1] === '/') {
   const decoded = window.location.search
@@ -56,6 +58,7 @@ const state = {
   activeExperienceFilter: 'Todas',
   activeBlogCategory: 'Todas',
   blogSearch: '',
+  quizAnswers: {},
   catalogFilters: {
     period: '',
     location: '',
@@ -222,34 +225,34 @@ function renderHomePage() {
       <div class="hero-overlay"></div>
       <div class="container-shell hero-inner">
         <div>
-          <div class="eyebrow">Geociencia Aplicada · Cuencas &amp; Patrimonio</div>
-          <h1>Leer la roca y el estrato para proteger la historia humana.</h1>
+          <div class="eyebrow">Educación Geocientífica · Cuencas &amp; Patrimonio</div>
+          <h1>Aprender a leer la roca y el estrato para comprender nuestra historia.</h1>
           <p class="hero-lead">
-            <strong>GEOARQCOL</strong> une la experiencia senior en estratigrafía de cuencas sedimentarias,
-            geofísica no invasiva (GPR/ERT) y petrología lítica con el estudio y conservación del patrimonio
-            geoarqueológico de Colombia.
+            <strong>GEOARQCOL</strong> es una plataforma educativa abierta sobre geoarqueología en Colombia:
+            enseñamos cómo la estratigrafía de cuencas, la geofísica no invasiva (GPR/ERT) y la petrología
+            lítica revelan el pasado humano sin destruir el patrimonio.
           </p>
           <div class="hero-actions">
-            <a href="${routeHref('/expediciones')}" class="btn btn-primary btn-lg" data-nav-link>
-              Explorar expediciones ${icons.arrowRight(16)}
+            <a href="${routeHref('/informacion')}" class="btn btn-primary btn-lg" data-nav-link>
+              Entrar al Aula Geoarqueológica ${icons.arrowRight(16)}
             </a>
-            <a href="${routeHref('/servicios')}" class="btn btn-outline-light btn-lg" data-nav-link>
-              Servicios de prospección
+            <a href="${routeHref('/expediciones')}" class="btn btn-outline-light btn-lg" data-nav-link>
+              Rutas pedagógicas de campo
             </a>
           </div>
         </div>
-        <aside class="hero-metrics-panel" aria-label="Indicadores técnicos">
+        <aside class="hero-metrics-panel" aria-label="Ejes educativos">
           <div class="hero-metric-item">
             <div class="hero-metric-val">5 Horizontes Tipo</div>
-            <div class="hero-metric-lbl">Desde el Escudo Precámbrico hasta paleosuelos holocenos</div>
+            <div class="hero-metric-lbl">De las areniscas del Escudo Guayanés a paleosuelos holocenos</div>
           </div>
           <div class="hero-metric-item">
-            <div class="hero-metric-val">GPR 400 MHz + ERT</div>
-            <div class="hero-metric-lbl">Diagnóstico de subsuelo sin alterar contextos arqueológicos</div>
+            <div class="hero-metric-val">Ciencia No Invasiva</div>
+            <div class="hero-metric-lbl">Cómo el Georradar (GPR) y la ERT leen el subsuelo sin excavar</div>
           </div>
           <div class="hero-metric-item">
-            <div class="hero-metric-val">MAGNA-SIRGAS / CTM12</div>
-            <div class="hero-metric-lbl">Cartografía armonizada con SGC y normativa PAP del ICANH</div>
+            <div class="hero-metric-val">Aula &amp; Glosario</div>
+            <div class="hero-metric-lbl">Guías de datación (OSL, ¹⁴C), glosario y reto de campo interactivo</div>
           </div>
         </aside>
       </div>
@@ -284,14 +287,14 @@ function renderHomePage() {
       <div class="container-shell">
         <div class="section-header">
           <div>
-            <div class="eyebrow">Campañas de Campo</div>
-            <h2>Expediciones geoarqueológicas en Colombia</h2>
+            <div class="eyebrow">Aulas a Cielo Abierto</div>
+            <h2>Rutas pedagógicas en las cuencas de Colombia</h2>
             <p>
-              Salidas técnicas y de divulgación diseñadas con rigor estratigráfico y gobernanza local.
+              Recorridos formativos y de divulgación para leer en terreno la interacción entre geología y cultura.
             </p>
           </div>
           <a href="${routeHref('/expediciones')}" class="text-link" data-nav-link>
-            Ver todas las expediciones ${icons.arrowRight(15)}
+            Ver todas las rutas ${icons.arrowRight(15)}
           </a>
         </div>
         ${renderAudienceBar(state.audienceMode)}
@@ -305,15 +308,15 @@ function renderHomePage() {
       <div class="container-shell">
         <div class="section-header">
           <div>
-            <div class="eyebrow">Consultoría &amp; Prospección</div>
-            <h2>Servicios geocientíficos de mínima intervención</h2>
+            <div class="eyebrow">Métodos Científicos</div>
+            <h2>¿Cómo investigamos el subsuelo sin destruir?</h2>
             <p>
-              Soporte especializado para Programas de Arqueología Preventiva (PAP), proyectos de energía,
-              infraestructura e investigación académica.
+              Conoce las herramientas geofísicas, estratigráficas y petrológicas que permiten estudiar y proteger
+              el patrimonio antes de intervenir el terreno.
             </p>
           </div>
           <a href="${routeHref('/servicios')}" class="text-link" data-nav-link>
-            Portafolio completo ${icons.arrowRight(15)}
+            Explorar todos los métodos ${icons.arrowRight(15)}
           </a>
         </div>
         <div class="grid-3">
@@ -340,10 +343,10 @@ function renderHomePage() {
     </section>
 
     ${renderWhatsAppCta({
-      title: '¿Requieres diagnóstico geoarqueológico o prospección GPR/ERT?',
+      title: '¿Eres docente, estudiante, investigador o vigía del patrimonio?',
       description:
-        'Conversemos sobre la estratigrafía de tu proyecto, requerimientos ICANH/ANLA o programación de salidas técnicas de campo.',
-      message: 'Hola GEOARQCOL, requiero asesoría técnica sobre prospección geoarqueológica.',
+        'Conversemos sobre guías didácticas, charlas académicas, salidas pedagógicas o dudas sobre estratigrafía y patrimonio.',
+      message: 'Hola GEOARQCOL, me interesa el enfoque educativo y quisiera información sobre guías o salidas pedagógicas.',
     })}
   `;
 }
@@ -509,10 +512,10 @@ function renderServiciosPage() {
 
   return `
     ${renderPageBanner({
-      eyebrow: 'Consultoría Especializada',
-      title: 'Servicios Geocientíficos y Geofísicos',
+      eyebrow: 'Ciencia No Invasiva',
+      title: 'Métodos de Investigación Geoarqueológica',
       description:
-        'Aplicamos metodología de exploración de cuencas y geofísica de alta resolución para reducir incertidumbre en proyectos patrimoniales, ambientales y de infraestructura.',
+        'Aprende cómo la geofísica, la estratigrafía y la petrología permiten leer el subsuelo y los artefactos sin destruir el patrimonio.',
       image: '/assets/desierto-conglomerado.jpg',
     })}
     <section class="section">
@@ -523,9 +526,9 @@ function renderServiciosPage() {
       </div>
     </section>
     ${renderWhatsAppCta({
-      title: '¿Necesitas una propuesta técnica para tu proyecto?',
-      description: 'Envíanos el polígono o trazado en KMZ/Shapefile y definimos la campaña de prospección óptima.',
-      message: 'Hola GEOARQCOL, quisiera cotizar un servicio de prospección geoarqueológica.',
+      title: '¿Quieres profundizar en alguno de estos métodos?',
+      description: 'Escríbenos para recibir material de estudio, referencias bibliográficas o coordinar un taller académico.',
+      message: 'Hola GEOARQCOL, me gustaría conocer más sobre sus métodos de investigación no invasiva.',
     })}
   `;
 }
@@ -638,12 +641,12 @@ function renderExperienciaDetailPage(slug) {
               </div>
             </dl>
             <a
-              href="${whatsappHref(`Hola GEOARQCOL, solicito cotización para: ${item.title}`)}"
+              href="${whatsappHref(`Hola GEOARQCOL, solicito guía educativa o taller sobre: ${item.title}`)}"
               target="_blank"
               rel="noreferrer"
               class="btn btn-primary btn-lg"
             >
-              ${icons.whatsapp()} Solicitar propuesta
+              ${icons.whatsapp()} Consultar guía o taller
             </a>
           </aside>
         </div>
@@ -655,10 +658,10 @@ function renderExperienciaDetailPage(slug) {
 function renderInstitucionesPage() {
   return `
     ${renderPageBanner({
-      eyebrow: 'Sector Corporativo, Energía y Academia',
-      title: 'Alianzas Institucionales y Cumplimiento PAP',
+      eyebrow: 'Universidades, Colegios, Museos y Territorios',
+      title: 'Alianzas Educativas y Apropiación Social',
       description:
-        'Acompañamos a empresas de energía, infraestructura, universidades y corporaciones autónomas en la gestión responsable del subsuelo y el patrimonio.',
+        'Construimos puentes entre la geología, la arqueología y las comunidades educativas para fortalecer el cuidado del patrimonio colombiano.',
       image: '/assets/desierto-cresta-expedicionarios.jpg',
     })}
     <section class="section">
@@ -973,17 +976,88 @@ function renderBlogDetailPage(slug) {
   `;
 }
 
+function renderQuizSection() {
+  const answeredCount = Object.keys(state.quizAnswers).length;
+  const correctCount = educationalQuiz.filter(
+    (q) => state.quizAnswers[q.id] === q.correctIndex
+  ).length;
+
+  return `
+    <div class="detail-box" style="margin-top: 48px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+        <div>
+          <div class="eyebrow">Autoevaluación Interactiva</div>
+          <h3>Reto de Campo: ¿Cómo lee el subsuelo un geoarqueólogo?</h3>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span class="mono-badge">Puntaje: ${correctCount} / ${educationalQuiz.length}</span>
+          ${
+            answeredCount > 0
+              ? '<button type="button" id="reset-quiz-btn" class="btn btn-outline">Reiniciar</button>'
+              : ''
+          }
+        </div>
+      </div>
+      <div class="quiz-grid">
+        ${educationalQuiz
+          .map((q, qi) => {
+            const chosen = state.quizAnswers[q.id];
+            const isAnswered = chosen !== undefined;
+            return `
+            <div class="quiz-card">
+              <div class="quiz-question"><strong>${qi + 1}.</strong> ${escapeHtml(q.question)}</div>
+              <div class="quiz-options">
+                ${q.options
+                  .map((opt, oi) => {
+                    let cls = 'quiz-opt-btn';
+                    if (isAnswered) {
+                      if (oi === q.correctIndex) cls += ' is-correct';
+                      else if (oi === chosen) cls += ' is-wrong';
+                    }
+                    return `
+                      <button
+                        type="button"
+                        class="${cls}"
+                        data-quiz-q="${escapeHtml(q.id)}"
+                        data-quiz-opt="${oi}"
+                      >
+                        ${escapeHtml(opt)}
+                      </button>
+                    `;
+                  })
+                  .join('')}
+              </div>
+              ${
+                isAnswered
+                  ? `<div class="quiz-explanation">${escapeHtml(q.explanation)}</div>`
+                  : ''
+              }
+            </div>
+          `;
+          })
+          .join('')}
+      </div>
+    </div>
+  `;
+}
+
 function renderInformacionPage() {
   return `
     ${renderPageBanner({
-      eyebrow: 'Estándares & Protocolos',
-      title: 'Metodología Geocientífica',
+      eyebrow: 'Aula Geoarqueológica',
+      title: 'Guías de Estudio, Glosario y Metodología',
       description:
-        'Lineamientos de geocronología, geofísica no invasiva y armonización cartográfica SGC – ICANH.',
+        'Recursos pedagógicos abiertos sobre geocronología, geofísica no invasiva, vocabulario clave y estándares SGC – ICANH.',
       image: '/assets/expedicion-el-hatico.webp',
     })}
     <section class="section">
       <div class="container-shell">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">Protocolos de Referencia</div>
+            <h2>Guías metodológicas de campo y laboratorio</h2>
+          </div>
+        </div>
         <div class="grid-3">
           ${scienceResources
             .map(
@@ -994,8 +1068,8 @@ function renderInformacionPage() {
                 <h3><a href="${routeHref(`/ciencia/${r.slug}`)}" data-nav-link>${escapeHtml(r.title)}</a></h3>
                 <p>${escapeHtml(r.summary)}</p>
                 <div class="card-footer">
-                  <span class="muted-small">Protocolo verificado</span>
-                  <a href="${routeHref(`/ciencia/${r.slug}`)}" class="text-link" data-nav-link>Ver ficha ${icons.arrowRight(15)}</a>
+                  <span class="muted-small">Guía de estudio</span>
+                  <a href="${routeHref(`/ciencia/${r.slug}`)}" class="text-link" data-nav-link>Leer guía ${icons.arrowRight(15)}</a>
                 </div>
               </div>
             </article>
@@ -1003,6 +1077,28 @@ function renderInformacionPage() {
             )
             .join('')}
         </div>
+
+        <div class="section-header" style="margin-top: 56px;">
+          <div>
+            <div class="eyebrow">Conceptos Fundamentales</div>
+            <h2>Glosario básico de geoarqueología</h2>
+          </div>
+        </div>
+        <div class="grid-3">
+          ${glossaryTerms
+            .map(
+              (g) => `
+            <article class="detail-box">
+              <span class="mono-badge" style="margin-bottom: 10px;">${escapeHtml(g.tag)}</span>
+              <h3>${escapeHtml(g.term)}</h3>
+              <p class="muted-small" style="font-size: 14px;">${escapeHtml(g.definition)}</p>
+            </article>
+          `
+            )
+            .join('')}
+        </div>
+
+        ${renderQuizSection()}
       </div>
     </section>
   `;
@@ -1118,16 +1214,16 @@ function renderNosotrosPage() {
 function renderContactoPage() {
   return `
     ${renderPageBanner({
-      eyebrow: 'Canal Técnico Directo',
-      title: 'Contacto y Solicitud de Estudios',
+      eyebrow: 'Canal Académico y Comunitario',
+      title: 'Contacto Educativo y Divulgación',
       description:
-        'Coordina una campaña de prospección geofísica, asesoría estratigráfica para PAP o una expedición académica.',
+        'Coordina charlas universitarias, salidas pedagógicas de campo, talleres con vigías del patrimonio o consultas geocientíficas.',
       image: '/assets/hero.webp',
     })}
     <section class="section">
       <div class="container-shell detail-layout">
         <div class="detail-box">
-          <h3>Formulario de Requerimiento Técnico</h3>
+          <h3>Formulario de Interés Educativo</h3>
           ${renderContactForm()}
         </div>
         <aside class="sidebar-card">
@@ -1326,6 +1422,25 @@ function attachPageHandlers() {
     resetBtn.addEventListener('click', () => {
       state.catalogFilters = { period: '', location: '', type: '' };
       updateCatalogQueryParams();
+      render(false, false);
+    });
+  }
+
+  document.querySelectorAll('[data-quiz-q][data-quiz-opt]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const qId = btn.getAttribute('data-quiz-q');
+      const optIdx = Number(btn.getAttribute('data-quiz-opt'));
+      if (qId) {
+        state.quizAnswers[qId] = optIdx;
+        render(false, false);
+      }
+    });
+  });
+
+  const resetQuiz = document.getElementById('reset-quiz-btn');
+  if (resetQuiz) {
+    resetQuiz.addEventListener('click', () => {
+      state.quizAnswers = {};
       render(false, false);
     });
   }

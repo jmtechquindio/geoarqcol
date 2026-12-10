@@ -5,43 +5,43 @@ export const CONTACT_EMAIL = 'geociencia@geoarqcol.co';
 
 export const navItems = [
   { label: 'Inicio', path: '/' },
-  { label: 'Expediciones', path: '/expediciones' },
-  { label: 'Servicios', path: '/servicios' },
+  { label: 'Rutas de Campo', path: '/expediciones' },
+  { label: 'Métodos', path: '/servicios' },
   { label: 'Cuencas', path: '/destinos' },
   { label: 'Catálogo', path: '/catalogo' },
   { label: 'Bitácora', path: '/blog' },
-  { label: 'Metodología', path: '/informacion' },
+  { label: 'Aula', path: '/informacion' },
   { label: 'Nosotros', path: '/nosotros' },
 ];
 
 export const footerLinks = {
   exploracion: [
-    { label: 'Expediciones de campo', path: '/expediciones' },
-    { label: 'Cuencas y territorios', path: '/destinos' },
-    { label: 'Catálogo geoarqueológico', path: '/catalogo' },
-    { label: 'Bitácora técnica', path: '/blog' },
+    { label: 'Rutas pedagógicas de campo', path: '/expediciones' },
+    { label: 'Atlas de cuencas', path: '/destinos' },
+    { label: 'Catálogo didáctico', path: '/catalogo' },
+    { label: 'Bitácora científica', path: '/blog' },
   ],
   servicios: [
-    { label: 'Prospección GPR y ERT', path: '/servicios' },
-    { label: 'Estudios de subsuelo', path: '/experiencias' },
-    { label: 'Sector energía e infraestructura', path: '/instituciones' },
-    { label: 'Contacto técnico', path: '/contacto' },
+    { label: 'Métodos no invasivos (GPR/ERT)', path: '/servicios' },
+    { label: 'Disciplinas de estudio', path: '/experiencias' },
+    { label: 'Colegios, universidades y museos', path: '/instituciones' },
+    { label: 'Contacto académico', path: '/contacto' },
   ],
   ciencia: [
-    { label: 'Metodología SGC / ICANH', path: '/informacion' },
+    { label: 'Aula y guías de estudio', path: '/informacion' },
     { label: 'Protocolos de datación', path: '/ciencia/protocolos-datacion-estratigrafica' },
     { label: 'Sobre el equipo', path: '/nosotros' },
-    { label: 'Privacidad y datos', path: '/privacidad' },
+    { label: 'Privacidad y custodia', path: '/privacidad' },
   ],
 };
 
 export const disciplines = [
   { label: 'Estratigrafía Cuaternaria', icon: 'layers', path: '/informacion' },
-  { label: 'Geofísica GPR & ERT', icon: 'radar', path: '/servicios' },
+  { label: 'Geofísica No Invasiva', icon: 'radar', path: '/servicios' },
   { label: 'Petrología Lítica', icon: 'microscope', path: '/catalogo' },
-  { label: 'Cuencas Sedimentarias', icon: 'mountain', path: '/destinos' },
-  { label: 'Expediciones Técnicas', icon: 'compass', path: '/expediciones' },
-  { label: 'Cumplimiento ICANH', icon: 'shield', path: '/instituciones' },
+  { label: 'Atlas de Cuencas', icon: 'mountain', path: '/destinos' },
+  { label: 'Rutas Pedagógicas', icon: 'compass', path: '/expediciones' },
+  { label: 'Ética & Patrimonio ICANH', icon: 'shield', path: '/instituciones' },
 ];
 
 export const stratigraphicHorizons = [
@@ -359,22 +359,116 @@ export const experienceFilters = ['Todas', 'Geofísica', 'Estratigrafía', 'Petr
 
 export const institutionCards = [
   {
-    title: 'Sector Energía, Hidrocarburos y Transmisión',
+    title: 'Universidades y Semilleros de Investigación',
     description:
-      'Evaluación temprana de corredores lineales, locaciones y subestaciones mediante modelos geomorfológicos y geofísica no invasiva para evitar retrasos por hallazgos fortuitos.',
-    badge: 'Infraestructura & Energía',
+      'Talleres de lectura estratigráfica, salidas de campo conjuntas en geología del Cuaternario y formación práctica en métodos no invasivos.',
+    badge: 'Educación Superior',
   },
   {
-    title: 'Universidades y Grupos de Investigación',
+    title: 'Colegios, Docentes y Clubes de Ciencias',
     description:
-      'Campañas conjuntas de geología del Cuaternario, logística en cuencas remotas, levantamiento de columnas de alta resolución y coautoría científica.',
-    badge: 'Academia & I+D',
+      'Guías didácticas adaptadas sobre historia de la Tierra en Colombia, talleres de reconocimiento de rocas y cultura del cuidado patrimonial.',
+    badge: 'Educación Escolar',
   },
   {
-    title: 'Entidades Territoriales, CAR y Museos',
+    title: 'Vigías del Patrimonio, Museos y Territorios',
     description:
-      'Zonificación de geopatrimonio para Planes de Ordenamiento Territorial (POT), estabilización de abrigos rocosos y diseño de rutas de geoturismo sostenible.',
-    badge: 'Gobernanza Territorial',
+      'Fortalecimiento de capacidades locales para documentar abrigos rocosos, prevenir el deterioro y construir rutas educativas comunitarias.',
+    badge: 'Apropiación Social',
+  },
+];
+
+export const glossaryTerms = [
+  {
+    term: 'Estrato y Facies',
+    tag: 'Estratigrafía',
+    definition:
+      'Un estrato es una capa de sedimento o roca depositada bajo condiciones ambientales similares; las facies describen sus características físicas (grano, color, estructura) que revelan si hubo un río, un lago o ocupación humana.',
+  },
+  {
+    term: 'Paleosuelo',
+    tag: 'Pedología',
+    definition:
+      'Suelo antiguo que quedó sepultado por cenizas volcánicas, deslizamientos o sedimentos fluviales. Conserva polen, carbón vegetal y huellas de actividad humana pasada.',
+  },
+  {
+    term: 'Chert (Lidita)',
+    tag: 'Petrología Lítica',
+    definition:
+      'Roca sedimentaria silícea muy dura y de fractura concoidea. Fue una de las materias primas favoritas de los grupos prehispánicos en la Cordillera Oriental para fabricar raspadores y puntas.',
+  },
+  {
+    term: 'Georradar (GPR)',
+    tag: 'Geofísica',
+    definition:
+      'Técnica no destructiva que envía pulsos electromagnéticos al subsuelo para detectar cambios de densidad, muros enterrados o paleocanales sin necesidad de excavar.',
+  },
+  {
+    term: 'Datación OSL',
+    tag: 'Geocronología',
+    definition:
+      'Luminiscencia Ópticamente Estimulada: permite calcular cuánto tiempo hace que granos de cuarzo o feldespato estuvieron expuestos por última vez a la luz solar antes de quedar enterrados.',
+  },
+  {
+    term: 'Tafonomía',
+    tag: 'Geoarqueología',
+    definition:
+      'Estudio de todos los procesos geológicos, biológicos y químicos que alteran un registro arqueológico o fósil desde que es depositado hasta que se descubre.',
+  },
+];
+
+export const educationalQuiz = [
+  {
+    id: 'q1',
+    question:
+      'Si encuentras un horizonte oscuro enterrado a 1.8 m bajo capas de arena fluvial limpia, ¿qué deberías sospechar antes de considerarlo "estéril"?',
+    options: [
+      'Que puede ser un paleosuelo holoceno con potencial de ocupación humana sepultada.',
+      'Que es roca madre precámbrica sin interés arqueológico.',
+      'Que las capas superiores siempre son más antiguas que las inferiores.',
+    ],
+    correctIndex: 0,
+    explanation:
+      'En valles aluviales y piedemontes andinos, eventos de inundación o coluviación sepultan antiguos suelos (paleosuelos) donde pueden conservarse contextos arqueológicos intactos.',
+  },
+  {
+    id: 'q2',
+    question:
+      '¿Qué técnica geofísica permite explorar el subsuelo arqueológico sin abrir excavaciones cuando el suelo es arenoso y poco conductivo?',
+    options: [
+      'Perforación rotatoria con lodos',
+      'Georradar (GPR) de alta frecuencia',
+      'Dinamita de refracción sísmica',
+    ],
+    correctIndex: 1,
+    explanation:
+      'El GPR es ideal en suelos secos o arenosos para mapear estructuras enterradas, pisos y paleocanales de forma 100% no invasiva.',
+  },
+  {
+    id: 'q3',
+    question:
+      '¿Por qué se conservaron durante miles de años los pictogramas rojos de la Serranía de La Lindosa?',
+    options: [
+      'Porque se pintaron con resinas sintéticas modernas.',
+      'Por la combinación de pigmentos de hematita (óxido de hierro) y microcapas naturales de sílice amorfa.',
+      'Porque la región nunca recibe lluvias.',
+    ],
+    correctIndex: 1,
+    explanation:
+      'El agua meteórica con sílice disuelta precipitó pátinas microscópicas sobre las areniscas del Grupo Chiribiquete, sellando naturalmente los pigmentos férricos.',
+  },
+  {
+    id: 'q4',
+    question:
+      '¿Qué método de datación mide el último momento en que granos de cuarzo estuvieron expuestos a la luz solar?',
+    options: [
+      'Luminiscencia Ópticamente Estimulada (OSL)',
+      'Escala de dureza de Mohs',
+      'Colorimetría Munsell',
+    ],
+    correctIndex: 0,
+    explanation:
+      'La datación OSL es fundamental en geoarqueología cuando no hay carbón vegetal disponible para radiocarbono (¹⁴C).',
   },
 ];
 
