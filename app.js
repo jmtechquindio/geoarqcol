@@ -1372,16 +1372,34 @@ function matchRoute(pathname) {
   return renderNotFoundPage();
 }
 
+function triggerGoogleTranslate(lang, retries = 10) {
+  const select = document.querySelector('.goog-te-combo');
+  if (select) {
+    if (select.value !== lang) {
+      select.value = lang;
+      select.dispatchEvent(new Event('change'));
+    }
+    return;
+  }
+  if (retries > 0) {
+    setTimeout(() => triggerGoogleTranslate(lang, retries - 1), 300);
+  }
+}
+
 function attachPageHandlers() {
   const langToggle = document.getElementById('lang-toggle-btn');
   if (langToggle) {
     langToggle.addEventListener('click', () => {
       state.lang = state.lang === 'es' ? 'en' : 'es';
       localStorage.setItem('geoarqcol_lang', state.lang);
+      const val = state.lang === 'en' ? '/es/en' : '/es/es';
+      document.cookie = `googtrans=${val}; path=/`;
+      document.cookie = `googtrans=${val}; domain=${window.location.hostname}; path=/`;
       if (state.botMessages.length <= 1) {
         state.botMessages = [];
       }
       render(false, false);
+      triggerGoogleTranslate(state.lang);
     });
   }
 
