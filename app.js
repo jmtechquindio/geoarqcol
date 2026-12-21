@@ -53,6 +53,9 @@ if (window.location.search[1] === '/') {
 }
 
 const state = {
+  lang: localStorage.getItem('geoarqcol_lang') || 'es',
+  botOpen: false,
+  botMessages: [],
   mobileMenuOpen: false,
   audienceMode: 'explorer',
   activeHorizonCode: 'U-01',
@@ -1370,6 +1373,65 @@ function matchRoute(pathname) {
 }
 
 function attachPageHandlers() {
+  const langToggle = document.getElementById('lang-toggle-btn');
+  if (langToggle) {
+    langToggle.addEventListener('click', () => {
+      state.lang = state.lang === 'es' ? 'en' : 'es';
+      localStorage.setItem('geoarqcol_lang', state.lang);
+      render(false, false);
+    });
+  }
+
+  const botToggle = document.getElementById('geo-bot-toggle');
+  if (botToggle) {
+    botToggle.addEventListener('click', () => {
+      state.botOpen = !state.botOpen;
+      render(false, false);
+    });
+  }
+
+  const botClose = document.getElementById('geo-bot-close');
+  if (botClose) {
+    botClose.addEventListener('click', () => {
+      state.botOpen = false;
+      render(false, false);
+    });
+  }
+
+  const sendBotQuestion = (text) => {
+    const clean = text.trim();
+    if (!clean) return;
+    if (state.botMessages.length === 0) {
+      state.botMessages.push({
+        role: 'bot',
+        text:
+          state.lang === 'en'
+            ? 'Hi! How can I help you explore GEOARQCOL today?'
+            : '¡Hola! ¿En qué te puedo ayudar hoy sobre GEOARQCOL?',
+      });
+    }
+    state.botMessages.push({ role: 'user', text: clean });
+    state.botMessages.push({ role: 'bot', text: getBotReply(clean, state.lang) });
+    render(false, false);
+    const msgs = document.getElementById('geo-bot-messages');
+    if (msgs) msgs.scrollTop = msgs.scrollHeight;
+  };
+
+  document.querySelectorAll('[data-bot-q]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      sendBotQuestion(btn.getAttribute('data-bot-q') || '');
+    });
+  });
+
+  const botForm = document.getElementById('geo-bot-form');
+  if (botForm) {
+    botForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('geo-bot-input');
+      if (input) sendBotQuestion(input.value);
+    });
+  }
+
   const mobileToggle = document.getElementById('mobile-menu-toggle');
   if (mobileToggle) {
     mobileToggle.addEventListener('click', () => {
@@ -1511,21 +1573,122 @@ function getPageTitle(pathname) {
   return 'GEOARQCOL · Geoarqueología de Colombia';
 }
 
+function getBotReply(query, lang) {
+  const q = query.toLowerCase();
+  const isEn = lang === 'en';
+  if (/ruta|wikiloc|chiribiquete|lindosa|macarena|chicamocha|tuparro|expedici/i.test(q)) {
+    return isEn
+      ? 'We have 6 featured geoarchaeological field routes on Wikiloc (Chiribiquete, La Lindosa, Macarena, Chicamocha Geopark, and El Tuparro). Visit "Field Routes" (/expediciones) to see distances, elevation gain, and direct Wikiloc links.'
+      : 'Contamos con 6 rutas geoarqueológicas destacadas en Wikiloc (Chiribiquete, La Lindosa, Serranía de la Macarena, Geoparque Cañón del Chicamocha y El Tuparro). Puedes verlas con sus fotos, distancias y enlaces en "Rutas de Campo" (/expediciones).';
+  }
+  if (/geofis|geofís|gpr|ert|radar|tomograf|metodolog|servicio|icanh|pap/i.test(q)) {
+    return isEn
+      ? 'We perform non-invasive geophysical prospecting (GPR, ERT, magnetometry), Quaternary stratigraphy, lithic petrology, and Preventive Archaeology Programs (PAP) aligned with ICANH & SGC standards.'
+      : 'Realizamos prospección geofísica no invasiva (Georradar GPR, Tomografía ERT y magnetometría), estratigrafía del Cuaternario, petrología lítica y Programas de Arqueología Preventiva (PAP) bajo estándares ICANH y SGC.';
+  }
+  if (/contact|whatsapp|correo|email|tel|ubicaci|donde|dónde|armenia|quind/i.test(q)) {
+    return isEn
+      ? 'You can reach us from Armenia, Quindío via WhatsApp at +57 304 2688962 or by email at servicios@geoarqcol.lat.'
+      : 'Estamos en Armenia, Quindío. Puedes escribirnos por WhatsApp al +57 304 2688962 o al correo servicios@geoarqcol.lat.';
+  }
+  if (/cuenca|destino|magdalena|guayan|cordillera|macizo/i.test(q)) {
+    return isEn
+      ? 'We study sedimentary basins across Colombia: Upper Magdalena Valley, Eastern Cordillera, Guiana Shield (La Lindosa / Chiribiquete), and the Colombian Massif. Check the "Basins" (/destinos) section.'
+      : 'Trabajamos en cuencas sedimentarias de Colombia: Valle Superior del Magdalena, Cordillera Oriental, Escudo Guayanés y Macizo Colombiano. Explora la sección "Cuencas" (/destinos).';
+  }
+  return isEn
+    ? 'Hi! I am the GEOARQCOL assistant. Ask me about our Wikiloc field routes, non-invasive geophysics (GPR/ERT), sedimentary basins, or contact details (+57 304 2688962 · servicios@geoarqcol.lat).'
+    : '¡Hola! Soy el asistente de GEOARQCOL. Puedes preguntarme sobre nuestras rutas de campo en Wikiloc, geofísica no invasiva (GPR/ERT), cuencas sedimentarias o datos de contacto (+57 304 2688962 · servicios@geoarqcol.lat).';
+}
+
+function renderGeoBot() {
+  const isEn = state.lang === 'en';
+  const messages =
+    state.botMessages.length > 0
+      ? state.botMessages
+      : [
+          {
+            role: 'bot',
+            text: isEn
+              ? 'Hi! How can I help you explore GEOARQCOL today?'
+              : '¡Hola! ¿En qué te puedo ayudar hoy sobre GEOARQCOL?',
+          },
+        ];
+
+  const suggestions = isEn
+    ? ['Wikiloc routes', 'Geophysics & PAP', 'Contact & WhatsApp']
+    : ['Rutas en Wikiloc', 'Geofísica y PAP', 'Contacto y WhatsApp'];
+
+  return `
+    <button
+      type="button"
+      class="geo-bot-fab"
+      id="geo-bot-toggle"
+      aria-expanded="${state.botOpen ? 'true' : 'false'}"
+    >
+      ${isEn ? '💬 GEOARQCOL Assistant' : '💬 Asistente GEOARQCOL'}
+    </button>
+    ${
+      state.botOpen
+        ? `
+      <aside class="geo-bot-panel" role="dialog" aria-label="${isEn ? 'GEOARQCOL Assistant' : 'Asistente GEOARQCOL'}">
+        <div class="geo-bot-header">
+          <div>
+            <strong style="font-size:14px;">${isEn ? 'GEOARQCOL Assistant' : 'Asistente GEOARQCOL'}</strong>
+            <div style="font-size:11px; opacity:0.85;">${isEn ? 'Instant geoarchaeology guide' : 'Guía rápida de geoarqueología'}</div>
+          </div>
+          <button type="button" id="geo-bot-close" style="background:none; border:none; color:#fff; font-size:18px; cursor:pointer;" aria-label="${isEn ? 'Close' : 'Cerrar'}">&times;</button>
+        </div>
+        <div class="geo-bot-messages" id="geo-bot-messages">
+          ${messages
+            .map(
+              (m) =>
+                `<div class="geo-bot-msg ${m.role === 'user' ? 'is-user' : 'is-bot'}">${escapeHtml(m.text)}</div>`
+            )
+            .join('')}
+        </div>
+        <div class="geo-bot-suggestions">
+          ${suggestions
+            .map(
+              (s) =>
+                `<button type="button" class="geo-bot-chip" data-bot-q="${escapeHtml(s)}">${escapeHtml(s)}</button>`
+            )
+            .join('')}
+        </div>
+        <form class="geo-bot-form" id="geo-bot-form">
+          <input
+            type="text"
+            class="geo-bot-input"
+            id="geo-bot-input"
+            placeholder="${isEn ? 'Ask a question...' : 'Escribe tu pregunta...'}"
+            autocomplete="off"
+          />
+          <button type="submit" class="geo-bot-send">${isEn ? 'Send' : 'Enviar'}</button>
+        </form>
+      </aside>
+    `
+        : ''
+    }
+  `;
+}
+
 function render(scrollTop = false, moveFocus = false) {
   const { pathname, search } = getCurrentRoute();
   if (pathname === '/catalogo' || pathname === '/fosiles') {
     syncCatalogFiltersFromUrl(search);
   }
+  document.documentElement.lang = state.lang;
   document.title = getPageTitle(pathname);
   const app = document.getElementById('app');
   if (!app) return;
 
   app.innerHTML = `
-    ${renderHeader(pathname, state.mobileMenuOpen)}
+    ${renderHeader(pathname, state.mobileMenuOpen, state.lang)}
     <main id="main-content" tabindex="-1">
       ${matchRoute(pathname)}
     </main>
     ${renderFooter()}
+    ${renderGeoBot()}
   `;
 
   attachPageHandlers();

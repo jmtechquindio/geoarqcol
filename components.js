@@ -56,28 +56,41 @@ function isNavActive(currentPath, itemPath) {
   return currentPath === itemPath || currentPath.startsWith(`${itemPath}/`);
 }
 
-export function renderHeader(currentPath, mobileMenuOpen) {
+export function renderHeader(currentPath, mobileMenuOpen, lang = 'es') {
+  const navLabelsEn = {
+    '/': 'Home',
+    '/expediciones': 'Field Routes',
+    '/servicios': 'Methodology',
+    '/destinos': 'Basins',
+    '/catalogo': 'Catalog',
+    '/blog': 'Journal',
+    '/informacion': 'Resources',
+    '/nosotros': 'Team',
+    '/contacto': 'Contact',
+  };
   const navLinksHtml = navItems
     .map((item) => {
       const active = isNavActive(currentPath, item.path);
+      const label = lang === 'en' && navLabelsEn[item.path] ? navLabelsEn[item.path] : item.label;
       return `<a href="${routeHref(item.path)}" class="nav-link" data-nav-link ${
         active ? 'data-status="active" aria-current="page"' : ''
-      }>${escapeHtml(item.label)}</a>`;
+      }>${escapeHtml(label)}</a>`;
     })
     .join('');
 
   const mobileLinksHtml = [
     ...navItems,
-    { label: 'Contacto', path: '/contacto' },
+    { label: lang === 'en' ? 'Contact' : 'Contacto', path: '/contacto' },
   ]
     .map((item) => {
       const active =
         item.path === '/contacto'
           ? currentPath === '/contacto'
           : isNavActive(currentPath, item.path);
+      const label = lang === 'en' && navLabelsEn[item.path] ? navLabelsEn[item.path] : item.label;
       return `<a href="${routeHref(item.path)}" class="nav-link" data-nav-link ${
         active ? 'data-status="active" aria-current="page"' : ''
-      }>${escapeHtml(item.label)}</a>`;
+      }>${escapeHtml(label)}</a>`;
     })
     .join('');
 
@@ -96,6 +109,15 @@ export function renderHeader(currentPath, mobileMenuOpen) {
         <nav class="desktop-nav" aria-label="Navegación principal">
           ${navLinksHtml}
         </nav>
+
+        <button
+          type="button"
+          class="lang-toggle"
+          id="lang-toggle-btn"
+          aria-label="${lang === 'en' ? 'Switch language to Spanish' : 'Cambiar idioma a inglés'}"
+        >
+          ${lang === 'en' ? 'ES / <strong>EN</strong>' : '<strong>ES</strong> / EN'}
+        </button>
 
         <a
           href="${whatsappHref('Hola GEOARQCOL, solicito información técnica sobre prospección geoarqueológica o expediciones.')}"
