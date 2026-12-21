@@ -1099,7 +1099,7 @@ function renderInformacionPage() {
       title: 'Guías de Estudio, Glosario y Metodología',
       description:
         'Recursos pedagógicos abiertos sobre geocronología, geofísica no invasiva, vocabulario clave y estándares SGC – ICANH.',
-      image: '/assets/expedicion-el-hatico.webp',
+      image: '/assets/cordillera-oriental.jpg',
     })}
     <section class="section">
       <div class="container-shell">
@@ -1164,7 +1164,7 @@ function renderCienciaDetailPage(slug) {
       eyebrow: res.category,
       title: res.title,
       description: res.summary,
-      image: '/assets/expedicion-el-hatico.webp',
+      image: '/assets/cordillera-oriental.jpg',
     })}
     <section class="section">
       <div class="container-shell" style="max-width: 860px;">

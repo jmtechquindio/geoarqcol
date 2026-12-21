@@ -117,7 +117,7 @@ export const wikilocRoutes = [
     distance: '395,14 km',
     elevationGain: '+1.419 m',
     difficulty: 'Moderado',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/1/10/Chiribiquete_view.jpg',
+    image: '/assets/chiribiquete.jpg',
   },
   {
     title: 'Serranía de la Lindosa Geoarqueologica',
@@ -135,7 +135,7 @@ export const wikilocRoutes = [
     distance: '1.018 km',
     elevationGain: '+19.443 m',
     difficulty: 'Moderado',
-    image: '/assets/expedicion-el-hatico.webp',
+    image: '/assets/macarena.jpg',
   },
   {
     title: 'Paleontologico Geoparque Cañon del Chicamocha',
@@ -162,7 +162,7 @@ export const wikilocRoutes = [
     distance: '619,78 km',
     elevationGain: '+655 m',
     difficulty: 'Moderado',
-    image: '/assets/vaupes-jirijirimo.jpg',
+    image: '/assets/tuparro.jpg',
   },
 ];
 
@@ -207,7 +207,7 @@ export const expeditions = [
     difficulty: 'Baja-Moderada · Senderos andinos',
     groupSize: 'Máx. 12 participantes',
     stratigraphicUnit: 'Fm. Arenisca Dura (Cretácico) y Fm. Sabana / Chía (Cuaternario)',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Rocas_de_Suesca.JPG/1280px-Rocas_de_Suesca.JPG',
+    image: '/assets/cordillera-oriental.jpg',
     imageCredit: 'Ref: Petruss · Wikimedia Commons (CC BY-SA 3.0)',
     explorerSummary:
       'Viaje al origen del poblamiento andino: caminamos frente a los farallones donde el antiguo lago de la Sabana de Bogotá se drenó y dejó refugios naturales para los primeros cazadores-recolectores.',
@@ -555,7 +555,7 @@ export const destinations = [
       'Cuenca lacustre pleistocena rodeada de escarpes de areniscas cretácicas (Grupo Guadalupe) que albergan los abrigos rocosos más emblemáticos del país.',
     geology: 'Cinturón plegado y cabalgado con secuencias cretácico-paleógenas y rellenos lacustres cuaternarios.',
     sites: 'El Abra, Tequendama, Tibitó, Cañón del Chicamocha',
-    image: '/assets/expedicion-el-hatico.webp',
+    image: '/assets/cordillera-oriental.jpg',
     imageCredit: 'Ref: Archivo de campo GEOARQCOL · Cordillera Oriental',
   },
   {
@@ -566,7 +566,7 @@ export const destinations = [
       'Tepuyes y mesetas residuales de areniscas paleozoicas sobre basamento precámbrico, con los mayores conjuntos de arte rupestre de Suramérica.',
     geology: 'Cratón Amazónico / Escudo de Guyana con cuarcitas, migmatitas y cobertera sedimentaria subhorizontal.',
     sites: 'Serranía de La Lindosa, Chiribiquete (zona de amortiguamiento), Raudales del Jirijirimo',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Parque_Nacional_Natural_Serran%C3%ADa_de_Chiribiquete.jpg/1280px-Parque_Nacional_Natural_Serran%C3%ADa_de_Chiribiquete.jpg',
+    image: '/assets/chiribiquete.jpg',
     imageCredit: 'Ref: Ministerio de Ambiente de Colombia · Wikimedia Commons (CC BY-SA 4.0)',
   },
   {
@@ -609,7 +609,7 @@ export const fossilsCatalog = [
     lithology: 'Arenisca cuarcítica de grano medio con cemento silíceo y óxidos de Fe',
     summary:
       'Murales monumentales ejecutados con mezclas minerales ricas en hematita, estabilizados naturalmente por pátinas de sílice amorfa.',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/1/10/Chiribiquete_view.jpg',
+    image: '/assets/guaviare-lindosa.jpg',
     imageCredit: 'Ref: Carlos Castaño Uribe · Wikimedia Commons (CC BY-SA 3.0)',
     status: 'Verificado · Inventario Regional',
   },
