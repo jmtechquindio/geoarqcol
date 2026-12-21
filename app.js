@@ -1378,8 +1378,18 @@ function attachPageHandlers() {
     langToggle.addEventListener('click', () => {
       state.lang = state.lang === 'es' ? 'en' : 'es';
       localStorage.setItem('geoarqcol_lang', state.lang);
+      const val = state.lang === 'en' ? '/es/en' : '/es/es';
+      document.cookie = `googtrans=${val}; path=/`;
+      document.cookie = `googtrans=${val}; domain=${window.location.hostname}; path=/`;
       if (state.botMessages.length <= 1) {
         state.botMessages = [];
+      }
+      const select = document.querySelector('.goog-te-combo');
+      if (select) {
+        select.value = state.lang;
+        select.dispatchEvent(new Event('change'));
+      } else {
+        window.location.reload();
       }
       render(false, false);
     });
