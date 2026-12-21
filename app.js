@@ -1378,6 +1378,9 @@ function attachPageHandlers() {
     langToggle.addEventListener('click', () => {
       state.lang = state.lang === 'es' ? 'en' : 'es';
       localStorage.setItem('geoarqcol_lang', state.lang);
+      if (state.botMessages.length <= 1) {
+        state.botMessages = [];
+      }
       render(false, false);
     });
   }
@@ -1678,6 +1681,58 @@ function renderGeoBot() {
   `;
 }
 
+function applyEnglishTranslations(root) {
+  const dict = {
+    'ESTRATIGRAFÍA & PATRIMONIO': 'STRATIGRAPHY & HERITAGE',
+    'Saltar al contenido principal': 'Skip to main content',
+    'Campo & Estratigrafía': 'Field & Stratigraphy',
+    'Expediciones Geoarqueológicas': 'Geoarchaeological Expeditions',
+    'Rutas diseñadas por geólogos de exploración y especialistas en patrimonio para leer en campo la interacción entre geología y cultura.':
+      'Routes designed by exploration geologists and heritage specialists to read the interaction between geology and culture in the field.',
+    'Trazados GPS · Wikiloc': 'GPS Tracks · Wikiloc',
+    'Rutas de Campo en Wikiloc': 'Field Routes on Wikiloc',
+    'Ver perfil completo en Wikiloc': 'View full profile on Wikiloc',
+    'Abrir ruta en Wikiloc': 'Open route on Wikiloc',
+    'Distancia:': 'Distance:',
+    'Desnivel:': 'Elevation gain:',
+    'Observación de Flora': 'Flora Observation',
+    'Senderismo': 'Hiking',
+    'Moderado': 'Moderate',
+    'Muy difícil': 'Very hard',
+    'Fácil': 'Easy',
+    'Todas': 'All',
+    'Volver a expediciones': 'Back to expeditions',
+    'Ver todas las rutas': 'View all routes',
+    'Ver expediciones': 'View expeditions',
+    'Rutas pedagógicas de campo': 'Educational field routes',
+    'Rutas pedagógicas en las cuencas de Colombia': 'Educational routes in Colombia’s basins',
+    'Atlas de cuencas': 'Basin Atlas',
+    'Contacto Técnico': 'Technical Contact',
+    'Privacidad y Custodia de Coordenadas': 'Privacy & Coordinate Stewardship',
+    'Equipo Multidisciplinario': 'Multidisciplinary Team',
+    'Bitácora Geoarqueológica': 'Geoarchaeological Journal',
+    'Metodología Geocientífica': 'Geoscientific Methodology',
+    'Catálogo Geoarqueológico': 'Geoarchaeological Catalog',
+    'Cuencas y Territorios': 'Basins & Territories',
+    'Alianzas Institucionales y PAP': 'Institutional Alliances & PAP',
+  };
+
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node = walker.nextNode())) {
+    if (!node.nodeValue || !node.nodeValue.trim()) continue;
+    let text = node.nodeValue;
+    for (const [es, en] of Object.entries(dict)) {
+      if (text.includes(es)) {
+        text = text.split(es).join(en);
+      }
+    }
+    if (text !== node.nodeValue) {
+      node.nodeValue = text;
+    }
+  }
+}
+
 function render(scrollTop = false, moveFocus = false) {
   const { pathname, search } = getCurrentRoute();
   if (pathname === '/catalogo' || pathname === '/fosiles') {
@@ -1696,6 +1751,10 @@ function render(scrollTop = false, moveFocus = false) {
     ${renderFooter()}
     ${renderGeoBot()}
   `;
+
+  if (state.lang === 'en') {
+    applyEnglishTranslations(app);
+  }
 
   attachPageHandlers();
 
