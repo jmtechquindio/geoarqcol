@@ -1,5 +1,5 @@
-export const WHATSAPP_NUMBER = '573226250965';
-export const WHATSAPP_DISPLAY = '+57 322 625 0965';
+export const WHATSAPP_NUMBER = '573042688962';
+export const WHATSAPP_DISPLAY = '+57 304 2688962';
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
 export const CONTACT_EMAIL = 'servicios@geoarqcol.lat';
 

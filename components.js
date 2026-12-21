@@ -167,7 +167,7 @@ export function renderFooter() {
             estratigrafía, la geofísica no invasiva y la petrología ayudan a comprender y proteger el patrimonio.
           </p>
           <div class="footer-meta">
-            <span>${icons.mapPin(15)} Bogotá D.C. &amp; Cuencas de Colombia</span>
+            <span>${icons.mapPin(15)} Armenia, Quindío</span>
             <span>${icons.whatsapp(15)} ${escapeHtml(WHATSAPP_DISPLAY)}</span>
             <span>${icons.database(15)} ${escapeHtml(CONTACT_EMAIL)}</span>
           </div>
