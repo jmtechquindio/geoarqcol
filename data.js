@@ -609,7 +609,7 @@ export const fossilsCatalog = [
     lithology: 'Arenisca cuarcítica de grano medio con cemento silíceo y óxidos de Fe',
     summary:
       'Murales monumentales ejecutados con mezclas minerales ricas en hematita, estabilizados naturalmente por pátinas de sílice amorfa.',
-    image: '/assets/guaviare-lindosa.jpg',
+    image: '/assets/guaviare-lindosa-detalle.jpg',
     imageCredit: 'Ref: Archivo de campo GEOARQCOL · Cerro Azul, La Lindosa',
     status: 'Verificado · Inventario Regional',
   },
