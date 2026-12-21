@@ -1,7 +1,7 @@
 export const WHATSAPP_NUMBER = '573226250965';
 export const WHATSAPP_DISPLAY = '+57 322 625 0965';
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
-export const CONTACT_EMAIL = 'geociencia@geoarqcol.co';
+export const CONTACT_EMAIL = 'servicios@geoarqcol.lat';
 
 export const navItems = [
   { label: 'Inicio', path: '/' },
