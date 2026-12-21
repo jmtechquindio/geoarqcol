@@ -126,7 +126,7 @@ export const wikilocRoutes = [
     distance: '170,5 km',
     elevationGain: '+1.237 m',
     difficulty: 'Muy difícil',
-    image: '/assets/guaviare-lindosa.jpg',
+    image: '/assets/guaviare-lindosa-detalle.jpg',
   },
   {
     title: 'Geoarqueologia PNN Serranía de la Macarena',
