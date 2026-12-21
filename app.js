@@ -1685,6 +1685,10 @@ function applyEnglishTranslations(root) {
   const dict = {
     'ESTRATIGRAFÍA & PATRIMONIO': 'STRATIGRAPHY & HERITAGE',
     'Saltar al contenido principal': 'Skip to main content',
+    'Geoarqueología Aplicada en Colombia': 'Applied Geoarchaeology in Colombia',
+    'Estratigrafía, geofísica y patrimonio en las cuencas de Colombia': 'Stratigraphy, geophysics & heritage in Colombia’s basins',
+    'Explorar rutas': 'Explore routes',
+    'Metodología': 'Methodology',
     'Campo & Estratigrafía': 'Field & Stratigraphy',
     'Expediciones Geoarqueológicas': 'Geoarchaeological Expeditions',
     'Rutas diseñadas por geólogos de exploración y especialistas en patrimonio para leer en campo la interacción entre geología y cultura.':
