@@ -144,7 +144,7 @@ export const wikilocRoutes = [
     distance: '259 km',
     elevationGain: '+18.463 m',
     difficulty: 'Muy difícil',
-    image: '/assets/chicamocha-canon.jpg',
+    image: '/assets/desierto-canon-caminante.jpg',
   },
   {
     title: 'Arte Rupestre del candidato UNESCO Geoparque Cañon del Chicamocha',
@@ -208,7 +208,7 @@ export const expeditions = [
     groupSize: 'Máx. 12 participantes',
     stratigraphicUnit: 'Fm. Arenisca Dura (Cretácico) y Fm. Sabana / Chía (Cuaternario)',
     image: '/assets/cordillera-oriental.jpg',
-    imageCredit: 'Ref: Petruss · Wikimedia Commons (CC BY-SA 3.0)',
+    imageCredit: 'Ref: Archivo de campo GEOARQCOL · Cordillera Oriental',
     explorerSummary:
       'Viaje al origen del poblamiento andino: caminamos frente a los farallones donde el antiguo lago de la Sabana de Bogotá se drenó y dejó refugios naturales para los primeros cazadores-recolectores.',
     scientificSummary:
@@ -567,7 +567,7 @@ export const destinations = [
     geology: 'Cratón Amazónico / Escudo de Guyana con cuarcitas, migmatitas y cobertera sedimentaria subhorizontal.',
     sites: 'Serranía de La Lindosa, Chiribiquete (zona de amortiguamiento), Raudales del Jirijirimo',
     image: '/assets/chiribiquete.jpg',
-    imageCredit: 'Ref: Ministerio de Ambiente de Colombia · Wikimedia Commons (CC BY-SA 4.0)',
+    imageCredit: 'Ref: Archivo de campo GEOARQCOL · Serranía de Chiribiquete',
   },
   {
     slug: 'macizo-colombiano',
@@ -610,7 +610,7 @@ export const fossilsCatalog = [
     summary:
       'Murales monumentales ejecutados con mezclas minerales ricas en hematita, estabilizados naturalmente por pátinas de sílice amorfa.',
     image: '/assets/guaviare-lindosa.jpg',
-    imageCredit: 'Ref: Carlos Castaño Uribe · Wikimedia Commons (CC BY-SA 3.0)',
+    imageCredit: 'Ref: Archivo de campo GEOARQCOL · Cerro Azul, La Lindosa',
     status: 'Verificado · Inventario Regional',
   },
   {
