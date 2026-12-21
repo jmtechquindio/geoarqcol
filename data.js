@@ -103,6 +103,95 @@ export const expeditionCategories = [
   '4–6 días · Cuenca remota',
 ];
 
+export const wikilocProfile = {
+  name: 'DIEGO DÍAZ GEOARQUEOLOGIA',
+  url: 'https://es.wikiloc.com/wikiloc/user.do?id=199072',
+  totalRoutes: 1255,
+};
+
+export const wikilocRoutes = [
+  {
+    title: 'Bellavista - Orocué Toninas Caicas Gaviotas',
+    url: 'https://es.wikiloc.com/rutas-senderismo/bellavista-orocue-toninas-caicas-gaviotas-301638291',
+    activity: 'Senderismo',
+    distance: '28,80 km',
+    elevationGain: '+41 m',
+    difficulty: 'Moderado',
+  },
+  {
+    title: 'Movilidad Reducida Caño Piedras',
+    url: 'https://es.wikiloc.com/rutas-senderismo/movilidad-reducida-cano-piedras-301587225',
+    activity: 'Senderismo',
+    distance: '1,18 km',
+    elevationGain: '+0 m',
+    difficulty: 'Fácil',
+  },
+  {
+    title: 'Movilidad reducida Caño Cristales',
+    url: 'https://es.wikiloc.com/rutas-senderismo/movilidad-reducida-cano-cristales-301586320',
+    activity: 'Senderismo',
+    distance: '1,55 km',
+    elevationGain: '+0 m',
+    difficulty: 'Fácil',
+  },
+  {
+    title: 'Abra 22 Total',
+    url: 'https://es.wikiloc.com/rutas-senderismo/abra-22-total-301412827',
+    activity: 'Senderismo',
+    distance: '2,66 km',
+    elevationGain: '+20 m',
+    difficulty: 'Fácil',
+  },
+  {
+    title: 'Abra 1 Pictogramas',
+    url: 'https://es.wikiloc.com/rutas-senderismo/abra-1-pictogramas-301409784',
+    activity: 'Senderismo',
+    distance: '0,95 km',
+    elevationGain: '+2 m',
+    difficulty: 'Fácil',
+  },
+  {
+    title: 'Abra 2 Sola',
+    url: 'https://es.wikiloc.com/rutas-senderismo/abra-2-sola-301408097',
+    activity: 'Senderismo',
+    distance: '1,31 km',
+    elevationGain: '+54 m',
+    difficulty: 'Fácil',
+  },
+  {
+    title: 'Abra alto Rupestre',
+    url: 'https://es.wikiloc.com/rutas-marcha-nordica/abra-alto-rupestre-301407721',
+    activity: 'Marcha Nórdica',
+    distance: '1,36 km',
+    elevationGain: '+0 m',
+    difficulty: 'Fácil',
+  },
+  {
+    title: 'Farfaca Sueltos Rupestres',
+    url: 'https://es.wikiloc.com/rutas-senderismo/farfaca-sueltos-300264626',
+    activity: 'Senderismo',
+    distance: '5,71 km',
+    elevationGain: '+173 m',
+    difficulty: 'Fácil',
+  },
+  {
+    title: 'Farfaca Rupestre Oeste',
+    url: 'https://es.wikiloc.com/rutas-senderismo/farfaca-rupestre-oeste-300261137',
+    activity: 'Senderismo',
+    distance: '1,82 km',
+    elevationGain: '+68 m',
+    difficulty: 'Fácil',
+  },
+  {
+    title: 'Farfaca Rupestre Central',
+    url: 'https://es.wikiloc.com/rutas-senderismo/farfaca-rupestre-central-300257432',
+    activity: 'Senderismo',
+    distance: '2,52 km',
+    elevationGain: '+55 m',
+    difficulty: 'Fácil',
+  },
+];
+
 export const expeditions = [
   {
     slug: 'lindosa-escudo-guayanes',

@@ -7,6 +7,8 @@ import {
   stratigraphicHorizons,
   expeditions,
   expeditionCategories,
+  wikilocProfile,
+  wikilocRoutes,
   experiences,
   experienceFilters,
   conservationValues,
@@ -387,6 +389,47 @@ function renderExpedicionesPage() {
         </div>
         <div class="grid-3">
           ${filtered.map((exp) => renderExpeditionCard(exp, state.audienceMode)).join('')}
+        </div>
+      </div>
+    </section>
+    <section class="section section-alt">
+      <div class="container-shell">
+        <div class="section-header" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:16px; margin-bottom:28px;">
+          <div>
+            <span class="mono-badge">Trazados GPS · Wikiloc</span>
+            <h2 style="margin-top:8px;">Rutas de Campo en Wikiloc</h2>
+            <p class="muted" style="max-width:660px; margin-top:6px;">
+              Selección reciente del archivo público de <strong>${escapeHtml(wikilocProfile.name)}</strong> (${wikilocProfile.totalRoutes.toLocaleString('es-CO')} rutas registradas) para consulta de recorridos, distancias y desniveles.
+            </p>
+          </div>
+          <a href="${escapeHtml(wikilocProfile.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            Ver perfil completo en Wikiloc ${icons.arrowRight(15)}
+          </a>
+        </div>
+        <div class="grid-3">
+          ${wikilocRoutes
+            .map(
+              (route) => `
+            <article class="card" style="padding:20px; display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+              <div>
+                <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                  <span class="mono-badge">${escapeHtml(route.activity)}</span>
+                  <span class="mono-badge">${escapeHtml(route.difficulty)}</span>
+                </div>
+                <h3 style="font-size:18px; margin-bottom:8px;">${escapeHtml(route.title)}</h3>
+                <p class="muted-small">
+                  Distancia: <strong>${escapeHtml(route.distance)}</strong> · Desnivel: <strong>${escapeHtml(route.elevationGain)}</strong>
+                </p>
+              </div>
+              <div>
+                <a href="${escapeHtml(route.url)}" target="_blank" rel="noopener noreferrer" class="text-link">
+                  Abrir ruta en Wikiloc ${icons.arrowRight(14)}
+                </a>
+              </div>
+            </article>
+          `
+            )
+            .join('')}
         </div>
       </div>
     </section>
