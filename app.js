@@ -1428,9 +1428,15 @@ function attachPageHandlers() {
     botForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const input = document.getElementById('geo-bot-input');
-      if (input) sendBotQuestion(input.value);
+      if (input) {
+        sendBotQuestion(input.value);
+        const nextInput = document.getElementById('geo-bot-input');
+        if (nextInput) nextInput.focus();
+      }
     });
   }
+  const msgs = document.getElementById('geo-bot-messages');
+  if (msgs) msgs.scrollTop = msgs.scrollHeight;
 
   const mobileToggle = document.getElementById('mobile-menu-toggle');
   if (mobileToggle) {
