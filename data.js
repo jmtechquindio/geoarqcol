@@ -117,6 +117,7 @@ export const wikilocRoutes = [
     distance: '395,14 km',
     elevationGain: '+1.419 m',
     difficulty: 'Moderado',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/1/10/Chiribiquete_view.jpg',
   },
   {
     title: 'Serranía de la Lindosa Geoarqueologica',
@@ -125,6 +126,7 @@ export const wikilocRoutes = [
     distance: '170,5 km',
     elevationGain: '+1.237 m',
     difficulty: 'Muy difícil',
+    image: '/assets/guaviare-lindosa.jpg',
   },
   {
     title: 'Geoarqueologia PNN Serranía de la Macarena',
@@ -133,6 +135,7 @@ export const wikilocRoutes = [
     distance: '1.018 km',
     elevationGain: '+19.443 m',
     difficulty: 'Moderado',
+    image: '/assets/expedicion-el-hatico.webp',
   },
   {
     title: 'Paleontologico Geoparque Cañon del Chicamocha',
@@ -141,6 +144,7 @@ export const wikilocRoutes = [
     distance: '259 km',
     elevationGain: '+18.463 m',
     difficulty: 'Muy difícil',
+    image: '/assets/chicamocha-canon.jpg',
   },
   {
     title: 'Arte Rupestre del candidato UNESCO Geoparque Cañon del Chicamocha',
@@ -149,6 +153,7 @@ export const wikilocRoutes = [
     distance: '257,62 km',
     elevationGain: '+18.193 m',
     difficulty: 'Moderado',
+    image: '/assets/desierto-campo-estratos.jpg',
   },
   {
     title: 'Geoarqueologico PNN El Tuparro',
@@ -157,6 +162,7 @@ export const wikilocRoutes = [
     distance: '619,78 km',
     elevationGain: '+655 m',
     difficulty: 'Moderado',
+    image: '/assets/vaupes-jirijirimo.jpg',
   },
 ];
 

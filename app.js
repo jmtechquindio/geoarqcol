@@ -410,21 +410,26 @@ function renderExpedicionesPage() {
           ${wikilocRoutes
             .map(
               (route) => `
-            <article class="card" style="padding:20px; display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
-              <div>
-                <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-                  <span class="mono-badge">${escapeHtml(route.activity)}</span>
-                  <span class="mono-badge">${escapeHtml(route.difficulty)}</span>
-                </div>
-                <h3 style="font-size:18px; margin-bottom:8px;">${escapeHtml(route.title)}</h3>
-                <p class="muted-small">
-                  Distancia: <strong>${escapeHtml(route.distance)}</strong> · Desnivel: <strong>${escapeHtml(route.elevationGain)}</strong>
-                </p>
+            <article class="card" style="overflow:hidden; display:flex; flex-direction:column;">
+              <div class="card-media">
+                <img src="${assetUrl(route.image)}" alt="${escapeHtml(route.title)}" loading="lazy" />
               </div>
-              <div>
-                <a href="${escapeHtml(route.url)}" target="_blank" rel="noopener noreferrer" class="text-link">
-                  Abrir ruta en Wikiloc ${icons.arrowRight(14)}
-                </a>
+              <div style="padding:20px; display:flex; flex-direction:column; justify-content:space-between; flex:1; gap:14px;">
+                <div>
+                  <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                    <span class="mono-badge">${escapeHtml(route.activity)}</span>
+                    <span class="mono-badge">${escapeHtml(route.difficulty)}</span>
+                  </div>
+                  <h3 style="font-size:18px; margin-bottom:8px;">${escapeHtml(route.title)}</h3>
+                  <p class="muted-small">
+                    Distancia: <strong>${escapeHtml(route.distance)}</strong> · Desnivel: <strong>${escapeHtml(route.elevationGain)}</strong>
+                  </p>
+                </div>
+                <div>
+                  <a href="${escapeHtml(route.url)}" target="_blank" rel="noopener noreferrer" class="text-link">
+                    Abrir ruta en Wikiloc ${icons.arrowRight(14)}
+                  </a>
+                </div>
               </div>
             </article>
           `
